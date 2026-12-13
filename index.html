@@ -558,23 +558,23 @@
   <!-- ==========================================================================
        1. الشريط العلوي للاستوديو والمبادرات الوطنية الجاهزة
   ========================================================================== -->
-  <header id="studioTopBar" class="relative z-40 w-full px-3 sm:px-5 py-2.5 bg-slate-950/90 border-b border-white/10 backdrop-blur-xl flex flex-wrap items-center justify-between gap-2">
-    <div class="flex items-center gap-2.5">
-      <button onclick="toggleDrawer()" class="p-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 transition flex items-center gap-1.5 text-xs font-extrabold" title="إظهار / إخفاء لوحة التحكم">
+  <header id="studioTopBar" class="relative z-40 w-full px-3 sm:px-5 py-2 bg-slate-950/90 border-b border-white/10 backdrop-blur-xl flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <button onclick="toggleDrawer()" id="toggleDrawerBtn" class="px-2.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 transition flex items-center gap-1.5 text-xs font-black" title="إظهار / إخفاء لوحة التحكم">
         <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
-        <span class="hidden sm:inline">لوحة التحكم</span>
+        <span>لوحة التحكم</span>
       </button>
       <div class="flex items-center gap-2">
         <span class="text-xl">🇸🇦</span>
         <div>
-          <h1 class="text-sm sm:text-base font-black text-white leading-tight">استوديو المبادرات الوطنية</h1>
+          <h1 class="text-xs sm:text-base font-black text-white leading-tight">استوديو المبادرات الوطنية</h1>
           <p class="text-[10px] text-emerald-400 font-bold hidden md:block">تصميم تفاعلي • تمويهات حية • تصدير فوري</p>
         </div>
       </div>
     </div>
 
     <!-- مكتبة المبادرات الوطنية الخمس الجاهزة -->
-    <div class="flex items-center gap-1.5 overflow-x-auto max-w-full py-0.5">
+    <div class="order-3 md:order-2 w-full md:w-auto flex items-center gap-1.5 overflow-x-auto py-0.5">
       <button onclick="loadNationalPreset('nationalDay')" class="px-2.5 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-200 text-[11px] font-extrabold whitespace-nowrap transition">
         🇸🇦 اليوم الوطني
       </button>
@@ -593,33 +593,43 @@
     </div>
 
     <!-- أزرار العرض والطباعة -->
-    <div class="flex items-center gap-1.5">
-      <button onclick="enterPresentationMode()" class="px-3 py-1.5 rounded-xl bg-gradient-to-l from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/25 flex items-center gap-1.5 transition">
+    <div class="order-2 md:order-3 flex items-center gap-1.5">
+      <button onclick="enterPresentationMode()" class="px-3 py-2 rounded-xl bg-gradient-to-l from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/25 flex items-center gap-1.5 transition">
         <i data-lucide="play" class="w-3.5 h-3.5"></i>
         <span>وضع العرض</span>
       </button>
-      <button onclick="prepareAndPrint()" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 transition" title="طباعة منسقة A4">
+      <button onclick="prepareAndPrint()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 transition" title="طباعة منسقة A4">
         <i data-lucide="printer" class="w-4 h-4"></i>
       </button>
     </div>
   </header>
 
   <!-- ==========================================================================
-       2. مساحة العمل الرئيسية (اللوحة الجانبية + مسرح العرض التفاعلي)
+       2. مساحة العمل الرئيسية (تقسيم ذكي للجوال: المعاينة في الأعلى ولوحة التحكم في الأسفل)
   ========================================================================== -->
-  <div class="flex-1 flex overflow-hidden relative">
+  <div class="flex-1 flex flex-col-reverse md:flex-row overflow-hidden relative">
 
-    <!-- اللوحة الجانبية للتحرير والتخصيص -->
-    <aside id="studioDrawer" class="relative z-30 w-80 sm:w-96 bg-slate-900/95 border-l border-white/10 backdrop-blur-2xl flex flex-col overflow-hidden transition-all duration-300 shrink-0">
+    <!-- اللوحة الجانبية/السفلية للتحرير والتخصيص -->
+    <aside id="studioDrawer" class="relative z-30 w-full md:w-80 lg:w-96 h-[55%] md:h-full bg-slate-900/95 border-t-2 md:border-t-0 md:border-l border-emerald-500/30 md:border-white/10 backdrop-blur-2xl flex flex-col overflow-hidden transition-all duration-300 shrink-0 shadow-2xl">
+      <!-- شريط عنوان مصغر للوحة التحكم على الجوال -->
+      <div class="md:hidden flex items-center justify-between px-3 py-1.5 bg-slate-950/90 border-b border-white/10">
+        <span class="text-[11px] font-black text-emerald-300 flex items-center gap-1.5">
+          <span>⚙️</span>
+          <span>لوحة التحكم والتحرير الفوري</span>
+        </span>
+        <button onclick="toggleDrawer()" class="px-2.5 py-1 rounded-lg bg-white/10 text-[10px] font-bold text-slate-200">
+          تكبير العرض ⤢
+        </button>
+      </div>
       <!-- تبويبات اللوحة -->
-      <div class="grid grid-cols-3 border-b border-white/10 bg-slate-950/60 p-1.5 gap-1">
-        <button onclick="switchTab('pages')" id="tabBtn-pages" class="py-2 rounded-xl text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition">
+      <div class="grid grid-cols-3 border-b border-white/10 bg-slate-950/60 p-1.5 gap-1 shrink-0">
+        <button id="tabBtn-pages" onclick="switchTab('pages')" class="py-2 rounded-xl text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition">
           الصفحات والمحتوى
         </button>
-        <button onclick="switchTab('camo')" id="tabBtn-camo" class="py-2 rounded-xl text-xs font-extrabold text-slate-400 hover:text-white transition">
+        <button id="tabBtn-camo" onclick="switchTab('camo')" class="py-2 rounded-xl text-xs font-extrabold text-slate-400 hover:text-white transition">
           التمويه والأشكال
         </button>
-        <button onclick="switchTab('motion')" id="tabBtn-motion" class="py-2 rounded-xl text-xs font-extrabold text-slate-400 hover:text-white transition">
+        <button id="tabBtn-motion" onclick="switchTab('motion')" class="py-2 rounded-xl text-xs font-extrabold text-slate-400 hover:text-white transition">
           التنقل والصوت
         </button>
       </div>
@@ -805,7 +815,7 @@
     <!-- ==========================================================================
          3. مسرح العرض التفاعلي الرئيسي (Interactive Stage)
     ========================================================================== -->
-    <main id="mainStageContainer" class="flex-1 flex flex-col justify-between relative overflow-hidden theme-royal-green">
+    <main id="mainStageContainer" class="flex-1 min-h-[42%] md:min-h-0 flex flex-col justify-between relative overflow-hidden theme-royal-green">
 
       <!-- شريط علوي يظهر فقط في وضع العرض الكامل -->
       <div id="presentationTopHud" class="hidden absolute top-4 right-4 left-4 z-40 flex items-center justify-between pointer-events-none">
@@ -839,9 +849,9 @@
       </div>
 
       <!-- منطقة عرض محتوى الشريحة (النقر في أي مكان ينقلك للصفحة التالية مباشرة) -->
-      <div id="stageContentViewport" onclick="handleStageClick(event)" onmousemove="handleParallaxMove(event)" onmouseleave="resetParallaxMove()" class="stage-3d-perspective relative z-10 flex-1 flex items-center justify-center px-6 sm:px-14 py-4 overflow-y-auto overflow-x-hidden">
-        <div id="outgoingSlideLayer" class="hidden absolute inset-0 flex items-center justify-center px-6 sm:px-14 py-4 pointer-events-none"></div>
-        <div id="slideCanvasTarget" class="relative w-full max-w-6xl mx-auto text-motion-spring">
+      <div id="stageContentViewport" onclick="handleStageClick(event)" onmousemove="handleParallaxMove(event)" onmouseleave="resetParallaxMove()" class="stage-3d-perspective relative z-10 flex-1 flex items-start md:items-center justify-center px-3 sm:px-14 py-3 md:py-4 overflow-y-auto overflow-x-hidden">
+        <div id="outgoingSlideLayer" class="hidden absolute inset-0 flex items-start md:items-center justify-center px-3 sm:px-14 py-3 md:py-4 pointer-events-none"></div>
+        <div id="slideCanvasTarget" class="relative w-full max-w-6xl mx-auto my-auto text-motion-spring">
           <!-- يتم حقن محتوى الصفحة هنا -->
         </div>
       </div>
@@ -849,21 +859,40 @@
       <!-- ==========================================================================
            4. شريط التنقل السفلي العائم بالمصغرات والمشغل الصوتي (Floating Glass Dock)
       ========================================================================== -->
-      <div id="floatingBottomDock" class="relative z-30 w-full px-3 sm:px-6 pb-3 pt-1 flex flex-col md:flex-row items-center justify-between gap-2.5 pointer-events-none">
+      <div id="floatingBottomDock" class="relative z-30 w-full px-2.5 sm:px-6 pb-2 sm:pb-3 pt-1 flex flex-row items-center justify-between gap-2 pointer-events-none">
         <!-- زر الصوت الوطني -->
-        <div class="pointer-events-auto flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-xl border border-white/15 shadow-xl">
-          <button onclick="toggleNationalAudio()" id="dockAudioBtn" class="flex items-center gap-1.5 text-xs font-extrabold text-emerald-300 hover:text-emerald-200 transition">
-            <i id="dockAudioIcon" data-lucide="volume-2" class="w-4 h-4"></i>
-            <span id="dockAudioText">تشغيل الصوت الوطني</span>
+        <div class="pointer-events-auto flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-black/70 backdrop-blur-xl border border-white/15 shadow-xl shrink-0">
+          <button onclick="toggleNationalAudio()" id="dockAudioBtn" class="flex items-center gap-1 text-[11px] sm:text-xs font-extrabold text-emerald-300 hover:text-emerald-200 transition">
+            <i id="dockAudioIcon" data-lucide="volume-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+            <span id="dockAudioText" class="hidden sm:inline">تشغيل الصوت الوطني</span>
+            <span class="sm:hidden">الصوت</span>
           </button>
         </div>
 
         <!-- مصغرات الصفحات للرجوع أو القفز لأي صفحة مباشرة -->
-        <div id="dockThumbnails" class="pointer-events-auto flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-black/60 backdrop-blur-xl border border-white/15 shadow-xl overflow-x-auto max-w-full">
+        <div id="dockThumbnails" class="pointer-events-auto flex items-center gap-1.5 px-2.5 py-1 rounded-2xl bg-black/70 backdrop-blur-xl border border-white/15 shadow-xl overflow-x-auto max-w-full">
+        </div>
+      </div>
+
+      <!-- ==========================================================================
+           4. شريط التنقل السفلي العائم بالمصغرات والمشغل الصوتي (Floating Glass Dock)
+      ========================================================================== -->
+      <div id="floatingBottomDock" class="relative z-30 w-full px-3 sm:px-6 pb-2.5 sm:pb-3 pt-1 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+        <!-- زر الصوت الوطني -->
+        <div class="pointer-events-auto flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 backdrop-blur-xl border border-white/15 shadow-xl shrink-0">
+          <button onclick="toggleNationalAudio()" id="dockAudioBtn" class="flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold text-emerald-300 hover:text-emerald-200 transition">
+            <i id="dockAudioIcon" data-lucide="volume-2" class="w-4 h-4"></i>
+            <span id="dockAudioText" class="hidden sm:inline">تشغيل الصوت الوطني</span>
+            <span class="sm:hidden">الصوت</span>
+          </button>
+        </div>
+
+        <!-- مصغرات الصفحات للرجوع أو القفز لأي صفحة مباشرة -->
+        <div id="dockThumbnails" class="pointer-events-auto flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl bg-black/70 backdrop-blur-xl border border-white/15 shadow-xl overflow-x-auto max-w-full">
         </div>
 
         <!-- عداد الصفحات والتشغيل التلقائي -->
-        <div class="pointer-events-auto hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-xl border border-white/15 shadow-xl">
+        <div class="pointer-events-auto hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/70 backdrop-blur-xl border border-white/15 shadow-xl shrink-0">
           <span class="text-[11px] font-bold text-slate-300">انقر على الشريحة للانتقال</span>
           <span class="text-white/25">|</span>
           <span id="dockCounter" class="text-xs font-black" style="color: var(--accent-secondary)">1 / 4</span>
