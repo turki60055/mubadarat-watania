@@ -935,13 +935,16 @@
       </button>
 
       <!-- شريط علوي يظهر فقط في وضع العرض الكامل -->
-      <div id="presentationTopHud" class="hidden absolute top-4 right-4 left-4 z-40 flex items-center justify-between pointer-events-none">
-        <button id="exitPresentationBtn" onclick="exitPresentationMode()" class="pointer-events-auto px-4 py-2 rounded-full bg-black/70 hover:bg-rose-600/80 text-white border border-white/20 text-xs font-black backdrop-blur-xl shadow-xl flex items-center gap-1.5 transition">
+      <div id="presentationTopHud" class="hidden relative z-40 w-full px-3 sm:px-6 pt-3 pb-1 flex items-center justify-between gap-2 pointer-events-none">
+        <button id="exitPresentationBtn" onclick="exitPresentationMode()" class="pointer-events-auto px-4 py-2 rounded-full bg-black/75 hover:bg-rose-600/80 text-white border border-white/20 text-xs font-black backdrop-blur-xl shadow-xl flex items-center gap-1.5 transition">
           <i data-lucide="x" class="w-4 h-4"></i>
           <span>إنهاء العرض</span>
         </button>
-        <span class="px-4 py-1.5 rounded-full bg-black/60 border border-white/15 text-[11px] font-bold text-emerald-300 backdrop-blur-xl">
-          انقر في أي مكان على الشريحة للانتقال
+        <div id="sharedBrandBadge" class="hidden pointer-events-auto px-3.5 py-1.5 rounded-full bg-black/70 border border-amber-400/40 text-xs font-black text-amber-200 backdrop-blur-xl shadow-lg truncate max-w-[65%]">
+          عرض مبادرة وطنية
+        </div>
+        <span class="pointer-events-auto px-3.5 py-1.5 rounded-full bg-black/70 border border-emerald-400/35 text-[11px] font-extrabold text-emerald-300 backdrop-blur-xl shadow-lg">
+          انقر على الشريحة للانتقال ◀
         </span>
       </div>
 
@@ -978,19 +981,34 @@
       </div>
 
       <!-- شريط بيانات الاعتماد والتوثيق للقراءة فقط عند فتح الرابط المُشارك -->
-      <div id="sharedReadOnlyFooter" class="hidden relative z-30 w-full px-3 sm:px-6 pb-1 pointer-events-none">
-        <div class="max-w-4xl mx-auto grid grid-cols-3 gap-2 px-3 py-2 rounded-2xl bg-black/65 border border-white/15 backdrop-blur-xl text-center text-[10px] sm:text-xs shadow-lg">
-          <div>
-            <span class="text-slate-400 font-bold block">المدرسة / الجهة</span>
-            <span id="roSchool" class="text-white font-black"></span>
+      <div id="sharedReadOnlyFooter" class="hidden relative z-30 w-full px-3 sm:px-6 pb-3 pt-2 bg-gradient-to-t from-black/90 via-black/75 to-transparent backdrop-blur-md border-t border-white/10">
+        <div class="max-w-5xl mx-auto space-y-2">
+          <!-- شريط التنقل السريع والصوت للزائر -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button onclick="toggleNationalAudio()" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-xs font-black flex items-center gap-1.5 transition">
+              <span>🔊</span>
+              <span id="sharedAudioLabel">تشغيل الصوت الوطني</span>
+            </button>
+            <div id="sharedDotsNav" class="flex items-center gap-1.5 overflow-x-auto py-0.5"></div>
+            <span id="sharedPageCounter" class="px-3 py-1 rounded-xl bg-white/10 border border-white/15 text-xs font-black text-amber-300">
+              ١ / ١
+            </span>
           </div>
-          <div class="border-x border-white/10 px-1">
-            <span class="text-emerald-300 font-bold block">معد المبادرة</span>
-            <span id="roAuthor" class="text-white font-black"></span>
-          </div>
-          <div>
-            <span class="text-amber-300 font-bold block">مدير المدرسة</span>
-            <span id="roPrincipal" class="text-white font-black"></span>
+
+          <!-- بطاقات الاعتماد المدرسي الواضحة -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
+            <div class="px-3 py-2 rounded-xl bg-slate-950/85 border border-white/15 shadow">
+              <span class="text-[11px] text-slate-400 font-bold block">المدرسة / الجهة المنفذة</span>
+              <span id="roSchool" class="text-xs sm:text-sm text-white font-black"></span>
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-slate-950/85 border border-emerald-400/40 shadow">
+              <span class="text-[11px] text-emerald-300 font-bold block">إعداد وتنفيذ المبادرة</span>
+              <span id="roAuthor" class="text-xs sm:text-sm text-white font-black"></span>
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-slate-950/85 border border-amber-400/40 shadow">
+              <span class="text-[11px] text-amber-300 font-bold block">اعتماد مدير المدرسة</span>
+              <span id="roPrincipal" class="text-xs sm:text-sm text-white font-black"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -1432,16 +1450,33 @@
       const dock = document.getElementById('dockThumbnails');
       const counter = document.getElementById('dockCounter');
       if (counter) counter.textContent = `${state.currentIndex + 1} / ${state.slides.length}`;
-      if (!dock) return;
-      dock.innerHTML = state.slides.map((s, idx) => {
-        const active = idx === state.currentIndex;
-        const shortTitle = (s.title || `صفحة ${idx + 1}`).slice(0, 16);
-        return `
-          <button onclick="goToSlide(${idx})" class="px-2.5 py-1 rounded-xl text-[11px] font-black whitespace-nowrap transition ${active ? 'bg-emerald-500 text-slate-950 shadow-md' : 'bg-white/10 hover:bg-white/20 text-slate-200'}">
-            ${idx + 1}. ${escapeHtml(shortTitle)}
-          </button>
-        `;
-      }).join('');
+      if (dock) {
+        dock.innerHTML = state.slides.map((s, idx) => {
+          const active = idx === state.currentIndex;
+          const shortTitle = (s.title || `صفحة ${idx + 1}`).slice(0, 16);
+          return `
+            <button onclick="goToSlide(${idx})" class="px-2.5 py-1 rounded-xl text-[11px] font-black whitespace-nowrap transition ${active ? 'bg-emerald-500 text-slate-950 shadow-md' : 'bg-white/10 hover:bg-white/20 text-slate-200'}">
+              ${idx + 1}. ${escapeHtml(shortTitle)}
+            </button>
+          `;
+        }).join('');
+      }
+
+      const sharedCounter = document.getElementById('sharedPageCounter');
+      const sharedDots = document.getElementById('sharedDotsNav');
+      if (sharedCounter) {
+        sharedCounter.textContent = `صفحة ${state.currentIndex + 1} من ${state.slides.length}`;
+      }
+      if (sharedDots) {
+        sharedDots.innerHTML = state.slides.map((s, idx) => {
+          const active = idx === state.currentIndex;
+          return `
+            <button onclick="goToSlide(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-black transition ${active ? 'bg-emerald-500 text-slate-950 shadow' : 'bg-white/10 hover:bg-white/20 text-slate-200'}">
+              ${idx + 1}
+            </button>
+          `;
+        }).join('');
+      }
     }
 
     function triggerTransitionEffect(transType) {
@@ -1479,7 +1514,8 @@
       const outgoing = document.getElementById('outgoingSlideLayer');
       if (!stage || !target) return;
 
-      stage.className = `flex-1 min-h-[38%] md:min-h-0 flex flex-col justify-between relative overflow-hidden ${state.theme}`;
+      const stageHeightClass = isReadOnlySharedMode ? 'h-full min-h-0' : 'min-h-[38%] md:min-h-0';
+      stage.className = `flex-1 ${stageHeightClass} flex flex-col justify-between relative overflow-hidden ${state.theme}`;
       const slide = state.slides[state.currentIndex] || state.slides[0];
       if (!slide) return;
 
@@ -1811,15 +1847,20 @@
     function toggleNationalAudio() {
       const customPlayer = document.getElementById('customAudioPlayer');
       const dockText = document.getElementById('dockAudioText');
+      const sharedAudioText = document.getElementById('sharedAudioLabel');
+      const updateAudioLabels = (txt) => {
+        if (dockText) dockText.textContent = txt;
+        if (sharedAudioText) sharedAudioText.textContent = txt;
+      };
       if (customPlayer && customPlayer.src) {
         if (customPlayer.paused) {
           customPlayer.play();
           isAudioPlaying = true;
-          if (dockText) dockText.textContent = 'إيقاف الصوت';
+          updateAudioLabels('إيقاف الصوت');
         } else {
           customPlayer.pause();
           isAudioPlaying = false;
-          if (dockText) dockText.textContent = 'تشغيل الصوت الوطني';
+          updateAudioLabels('تشغيل الصوت الوطني');
         }
         return;
       }
@@ -1828,7 +1869,7 @@
         clearInterval(melodyTimer);
         melodyTimer = null;
         isAudioPlaying = false;
-        if (dockText) dockText.textContent = 'تشغيل الصوت الوطني';
+        updateAudioLabels('تشغيل الصوت الوطني');
         notify('تم إيقاف الصوت');
         return;
       }
@@ -1853,7 +1894,7 @@
           step++;
         };
         isAudioPlaying = true;
-        if (dockText) dockText.textContent = 'إيقاف الصوت';
+        updateAudioLabels('إيقاف الصوت');
         playNote();
         melodyTimer = setInterval(playNote, 620);
         notify('تم تشغيل اللحن الوطني الهادئ');
@@ -2048,6 +2089,14 @@
           document.getElementById('shareModalOverlay')?.remove();
           document.getElementById('exitPresentationBtn')?.classList.add('hidden');
           document.getElementById('presentationTopHud')?.classList.remove('hidden');
+
+          const brandBadge = document.getElementById('sharedBrandBadge');
+          if (brandBadge) {
+            brandBadge.textContent = state.meta.ministry || 'مبادرة وطنية تفاعلية';
+            brandBadge.classList.remove('hidden');
+          }
+
+          renderSlide(false);
 
           const roFooter = document.getElementById('sharedReadOnlyFooter');
           if (roFooter) {
