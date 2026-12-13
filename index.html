@@ -574,6 +574,87 @@
         text-shadow: 0 3px 10px rgba(0, 0, 0, 0.95), 0 0 24px var(--accent-secondary), 0 0 38px var(--accent-primary);
       }
     }
+
+    /* ==========================================================================
+       4. حركات التنقل السريعة والناعمة بين الشرائح (Fast & Smooth Transitions)
+    ========================================================================== */
+    .stage-3d-perspective { perspective: 1200px; }
+
+    .anim-in-calm-glide { animation: calmGlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-out-calm-glide { animation: calmGlideOut 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes calmGlideIn { from { opacity: 0; transform: translateX(-28px) scale(0.985); } to { opacity: 1; transform: translateX(0) scale(1); } }
+    @keyframes calmGlideOut { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(28px); } }
+
+    .anim-in-wave-split { animation: waveSplitIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-out-wave-split { animation: waveSplitOut 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes waveSplitIn { from { opacity: 0; transform: translateY(24px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes waveSplitOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-24px); } }
+
+    .anim-in-horizon-bloom { animation: horizonBloomIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-out-horizon-bloom { animation: horizonBloomOut 0.45s ease both; }
+    @keyframes horizonBloomIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+    @keyframes horizonBloomOut { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.04); } }
+
+    .anim-in-page-flip { animation: pageFlipIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-out-page-flip { animation: pageFlipOut 0.45s ease both; }
+    @keyframes pageFlipIn { from { opacity: 0; transform: rotateY(-14deg) translateX(-20px); } to { opacity: 1; transform: rotateY(0) translateX(0); } }
+    @keyframes pageFlipOut { from { opacity: 1; transform: rotateY(0); } to { opacity: 0; transform: rotateY(14deg) translateX(20px); } }
+
+    .anim-in-3d-carousel { animation: carouselIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-out-3d-carousel { animation: carouselOut 0.45s ease both; }
+    @keyframes carouselIn { from { opacity: 0; transform: translateZ(-70px) translateX(-30px); } to { opacity: 1; transform: translateZ(0) translateX(0); } }
+    @keyframes carouselOut { from { opacity: 1; transform: translateZ(0); } to { opacity: 0; transform: translateZ(-70px) translateX(30px); } }
+
+    .anim-in-origami-fold { animation: origamiIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-out-origami-fold { animation: origamiOut 0.45s ease both; }
+    @keyframes origamiIn { from { opacity: 0; transform: rotateX(10deg) translateY(18px); } to { opacity: 1; transform: rotateX(0) translateY(0); } }
+    @keyframes origamiOut { from { opacity: 1; } to { opacity: 0; transform: rotateX(-10deg) translateY(-18px); } }
+
+    .anim-in-diagonal-slash { animation: diagSlashIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-out-diagonal-slash { animation: diagSlashOut 0.45s ease both; }
+    @keyframes diagSlashIn { from { opacity: 0; transform: translate(-22px, 16px); } to { opacity: 1; transform: translate(0, 0); } }
+    @keyframes diagSlashOut { from { opacity: 1; } to { opacity: 0; transform: translate(22px, -16px); } }
+
+    .anim-in-vortex-spin { animation: vortexBlurIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-out-vortex-spin { animation: vortexBlurOut 0.42s ease both; }
+    @keyframes vortexBlurIn { from { opacity: 0; filter: blur(6px); transform: scale(0.97); } to { opacity: 1; filter: blur(0); transform: scale(1); } }
+    @keyframes vortexBlurOut { from { opacity: 1; filter: blur(0); } to { opacity: 0; filter: blur(6px); } }
+
+    .radar-pulse-active { animation: radarWaveExpand 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes radarWaveExpand {
+      0% { opacity: 0.7; transform: scale(0.35); border-width: 4px; }
+      100% { opacity: 0; transform: scale(3.2); border-width: 1px; }
+    }
+
+    .curtain-left-active { animation: curtainSlideL 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .curtain-right-active { animation: curtainSlideR 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes curtainSlideL { 0%, 100% { transform: translateX(-100%); } 42% { transform: translateX(-78%); } }
+    @keyframes curtainSlideR { 0%, 100% { transform: translateX(100%); } 42% { transform: translateX(78%); } }
+
+    .kinetic-block-reveal { animation: blockSoftReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--b-delay, 0s) both; }
+    @keyframes blockSoftReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .kinetic-word { display: inline-block; animation: wordSoftReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) var(--w-delay, 0s) both; }
+    @keyframes wordSoftReveal {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .click-ripple-wave {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      border: 2px solid var(--accent-secondary);
+      transform: translate(-50%, -50%) scale(0.2);
+      pointer-events: none;
+      animation: clickRippleAnim 0.55s ease-out forwards;
+    }
+    @keyframes clickRippleAnim {
+      to { opacity: 0; transform: translate(-50%, -50%) scale(5); }
+    }
   </style>
 </head>
 <body class="h-[100dvh] w-screen overflow-hidden flex flex-col select-none bg-slate-950 text-slate-50">
@@ -989,7 +1070,11 @@
               <span>🔊</span>
               <span id="sharedAudioLabel">تشغيل الصوت الوطني</span>
             </button>
-            <div id="sharedDotsNav" class="flex items-center gap-1.5 overflow-x-auto py-0.5"></div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="prevSlide()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-black transition" title="الشريحة السابقة">▶ السابقة</button>
+              <div id="sharedDotsNav" class="flex items-center gap-1.5 overflow-x-auto py-0.5"></div>
+              <button onclick="nextSlide()" class="px-2.5 py-1 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/40 text-emerald-200 text-xs font-black transition" title="الشريحة التالية">التالية ◀</button>
+            </div>
             <span id="sharedPageCounter" class="px-3 py-1 rounded-xl bg-white/10 border border-white/15 text-xs font-black text-amber-300">
               ١ / ١
             </span>
@@ -1257,11 +1342,11 @@
         .replace(/"/g, '&quot;');
     }
 
-    function animateWordsHTML(text, baseDelay = 0.05) {
+    function animateWordsHTML(text, baseDelay = 0.02) {
       const words = String(text || '').trim().split(/\s+/).filter(Boolean);
       if (!words.length) return '';
       return words.map((w, i) => {
-        const delay = (baseDelay + i * 0.055).toFixed(2);
+        const delay = Math.min(baseDelay + i * 0.02, 0.28).toFixed(2);
         return `<span class="kinetic-word" style="--w-delay:${delay}s">${escapeHtml(w)}</span>`;
       }).join(' ');
     }
@@ -1481,11 +1566,11 @@
 
     function triggerTransitionEffect(transType) {
       const badge = document.getElementById('liveTransitionBadge');
-      if (badge) {
+      if (badge && !isReadOnlySharedMode) {
         badge.textContent = TRANSITION_LABELS[transType] || 'انتقال هادئ';
         badge.classList.remove('opacity-0');
         clearTimeout(window.__transBadgeTimer);
-        window.__transBadgeTimer = setTimeout(() => badge.classList.add('opacity-0'), 1400);
+        window.__transBadgeTimer = setTimeout(() => badge.classList.add('opacity-0'), 950);
       }
 
       if (transType === 'trans-radar-burst') {
@@ -1531,6 +1616,7 @@
         outgoing.innerHTML = `<div class="w-full max-w-6xl mx-auto my-auto">${target.innerHTML}</div>`;
         outgoing.className = `absolute inset-0 flex items-start md:items-center justify-center px-3 sm:px-14 py-3 md:py-4 pointer-events-none ${outClass}`;
 
+        target.style.transform = '';
         target.className = `relative w-full max-w-6xl mx-auto my-auto ${state.textMotion} ${inClass}`;
         target.innerHTML = newHTML;
         triggerTransitionEffect(transType);
@@ -1539,8 +1625,9 @@
         window.__outgoingCleanup = setTimeout(() => {
           outgoing.classList.add('hidden');
           outgoing.innerHTML = '';
-        }, 1750);
+        }, 520);
       } else {
+        target.style.transform = '';
         target.className = `relative w-full max-w-6xl mx-auto my-auto ${state.textMotion}`;
         target.innerHTML = newHTML;
       }
@@ -1577,16 +1664,17 @@
         ripple.style.left = `${e.clientX - rect.left}px`;
         ripple.style.top = `${e.clientY - rect.top}px`;
         vp.appendChild(ripple);
-        setTimeout(() => ripple.remove(), 1400);
+        setTimeout(() => ripple.remove(), 580);
       }
       nextSlide();
     }
 
     function handleParallaxMove(e) {
+      if (isReadOnlySharedMode || window.innerWidth < 768) return;
       const target = document.getElementById('slideCanvasTarget');
       if (!target) return;
-      const x = (e.clientX / window.innerWidth - 0.5) * 4;
-      const y = (e.clientY / window.innerHeight - 0.5) * 4;
+      const x = (e.clientX / window.innerWidth - 0.5) * 3;
+      const y = (e.clientY / window.innerHeight - 0.5) * 3;
       target.style.transform = `translate3d(${-x.toFixed(1)}px, ${-y.toFixed(1)}px, 0)`;
     }
 
