@@ -1568,7 +1568,7 @@
 
       <!-- شريط علوي يظهر فقط في وضع العرض الكامل -->
       <div id="presentationTopHud" class="hidden absolute top-4 right-4 left-4 z-40 flex items-center justify-between pointer-events-none">
-        <button onclick="exitPresentationMode()" class="pointer-events-auto px-4 py-2 rounded-full bg-black/70 hover:bg-rose-600/80 text-white border border-white/20 text-xs font-black backdrop-blur-xl shadow-xl flex items-center gap-1.5 transition">
+        <button id="exitPresentationBtn" onclick="exitPresentationMode()" class="pointer-events-auto px-4 py-2 rounded-full bg-black/70 hover:bg-rose-600/80 text-white border border-white/20 text-xs font-black backdrop-blur-xl shadow-xl flex items-center gap-1.5 transition">
           <i data-lucide="x" class="w-4 h-4"></i>
           <span>إنهاء العرض</span>
         </button>
@@ -1609,31 +1609,21 @@
         </div>
       </div>
 
-      <!-- ==========================================================================
-           4. شريط التنقل السفلي العائم بالمصغرات والمشغل الصوتي (Floating Glass Dock)
-      ========================================================================== -->
-      <div id="floatingBottomDock" class="relative z-30 w-full px-3 sm:px-6 pb-2.5 sm:pb-3 pt-1 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-        <!-- زر الصوت الوطني -->
-        <div class="pointer-events-auto flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 backdrop-blur-xl border border-white/15 shadow-xl shrink-0">
-          <button onclick="toggleNationalAudio()" id="dockAudioBtn" class="flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold text-emerald-300 hover:text-emerald-200 transition">
-            <i id="dockAudioIcon" data-lucide="volume-2" class="w-4 h-4"></i>
-            <span id="dockAudioText" class="hidden sm:inline">تشغيل الصوت الوطني</span>
-            <span class="sm:hidden">الصوت</span>
-          </button>
-        </div>
-
-        <!-- مصغرات الصفحات للرجوع أو القفز لأي صفحة مباشرة -->
-        <div id="dockThumbnails" class="pointer-events-auto flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl bg-black/70 backdrop-blur-xl border border-white/15 shadow-xl overflow-x-auto max-w-full">
-        </div>
-
-        <!-- عداد الصفحات والتشغيل التلقائي -->
-        <div class="pointer-events-auto hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/70 backdrop-blur-xl border border-white/15 shadow-xl shrink-0">
-          <span class="text-[11px] font-bold text-slate-300">انقر على الشريحة للانتقال</span>
-          <span class="text-white/25">|</span>
-          <span id="dockCounter" class="text-xs font-black" style="color: var(--accent-secondary)">1 / 4</span>
-          <button onclick="toggleAutoSlide()" id="dockAutoBtn" class="mr-1 p-1 rounded-full hover:bg-white/10 transition" style="color: var(--accent-primary)" title="تشغيل تلقائي">
-            <i id="dockAutoIcon" data-lucide="play-circle" class="w-4 h-4"></i>
-          </button>
+      <!-- شريط بيانات الاعتماد والتوثيق للقراءة فقط عند فتح الرابط المُشارك -->
+      <div id="sharedReadOnlyFooter" class="hidden relative z-30 w-full px-3 sm:px-6 pb-1 pointer-events-none">
+        <div class="max-w-4xl mx-auto grid grid-cols-3 gap-2 px-3 py-2 rounded-2xl bg-black/65 border border-white/15 backdrop-blur-xl text-center text-[10px] sm:text-xs shadow-lg">
+          <div>
+            <span class="text-slate-400 font-bold block">المدرسة / الجهة</span>
+            <span id="roSchool" class="text-white font-black"></span>
+          </div>
+          <div class="border-x border-white/10 px-1">
+            <span class="text-emerald-300 font-bold block">معد المبادرة</span>
+            <span id="roAuthor" class="text-white font-black"></span>
+          </div>
+          <div>
+            <span class="text-amber-300 font-bold block">مدير المدرسة</span>
+            <span id="roPrincipal" class="text-white font-black"></span>
+          </div>
         </div>
       </div>
 
@@ -1837,8 +1827,10 @@
     let melodyTimer = null;
     let transitionBag = [];
     let lastUsedTransition = '';
+    let isReadOnlySharedMode = false;
 
     function saveState() {
+      if (isReadOnlySharedMode) return;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
@@ -2429,6 +2421,7 @@
     }
 
     function exitPresentationMode() {
+      if (isReadOnlySharedMode) return;
       document.getElementById('studioTopBar')?.classList.remove('hidden');
       document.getElementById('studioDrawer')?.classList.remove('hidden');
       document.getElementById('presentationTopHud')?.classList.add('hidden');
@@ -2678,9 +2671,22 @@
         renderSlide();
 
         if (openedFromShare) {
-          document.getElementById('studioTopBar')?.classList.add('hidden');
-          document.getElementById('studioDrawer')?.classList.add('hidden');
+          isReadOnlySharedMode = true;
+          document.getElementById('studioTopBar')?.remove();
+          document.getElementById('studioDrawer')?.remove();
+          document.getElementById('mobileFloatingEditBtn')?.remove();
+          document.getElementById('shareModalOverlay')?.remove();
+          document.getElementById('exitPresentationBtn')?.classList.add('hidden');
           document.getElementById('presentationTopHud')?.classList.remove('hidden');
+
+          const roFooter = document.getElementById('sharedReadOnlyFooter');
+          if (roFooter) {
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || '-'; };
+            setTxt('roSchool', state.meta.school);
+            setTxt('roAuthor', state.meta.author);
+            setTxt('roPrincipal', state.meta.principal);
+            roFooter.classList.remove('hidden');
+          }
         }
 
         if (window.lucide && typeof window.lucide.createIcons === 'function') {
