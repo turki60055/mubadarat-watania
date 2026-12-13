@@ -48,7 +48,150 @@
         radial-gradient(ellipse at 80% 80%, rgba(251, 191, 36, 0.22) 0%, transparent 52%),
         repeating-linear-gradient(120deg, rgba(16, 185, 129, 0.1) 0px, rgba(16, 185, 129, 0.1) 28px, transparent 28px, transparent 64px);
       background-size: 100% 100%, 100% 100%, 180px 180px;
-      animation: camoDriftDiagonal 20s linear infinite;
+      animation: camoDriftDiagonal 48s linear infinite;
+    }
+
+    /* تمويه الحد الجنوبي: تمويه رقمي عسكري متقاطع (Digital Pixel Camo) */
+    .theme-southern-border {
+      --bg-base: #19120a;
+      --bg-secondary: #362815;
+      --accent-primary: #f59e0b;
+      --accent-secondary: #38bdf8;
+      --camo-1: rgba(217, 119, 6, 0.36);
+      --camo-2: rgba(120, 53, 15, 0.48);
+      --camo-3: rgba(56, 189, 248, 0.2);
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(90deg, rgba(180, 83, 9, 0.26) 25%, transparent 25%, transparent 50%, rgba(120, 53, 15, 0.36) 50%, rgba(120, 53, 15, 0.36) 75%, transparent 75%),
+        linear-gradient(0deg, rgba(245, 158, 11, 0.18) 25%, transparent 25%, transparent 50%, rgba(69, 26, 3, 0.48) 50%, rgba(69, 26, 3, 0.48) 75%, transparent 75%),
+        radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.26), transparent 65%);
+      background-size: 64px 64px, 48px 48px, 100% 100%;
+      animation: camoPixelPulse 32s ease-in-out infinite alternate;
+    }
+
+    /* تمويه يوم التأسيس: نقوش الدرعية والسدو النجدي الهندسي (Sadu & Diriyah Geometric) */
+    .theme-founding-day {
+      --bg-base: #1a0d08;
+      --bg-secondary: #3b1f14;
+      --accent-primary: #d97706;
+      --accent-secondary: #fde68a;
+      --camo-1: rgba(180, 83, 9, 0.36);
+      --camo-2: rgba(146, 64, 14, 0.46);
+      --camo-3: rgba(253, 230, 138, 0.24);
+      background-color: var(--bg-base);
+      background-image:
+        repeating-conic-gradient(from 45deg at 50% 50%, rgba(217, 119, 6, 0.2) 0deg 90deg, transparent 90deg 180deg),
+        linear-gradient(45deg, rgba(253, 230, 138, 0.1) 25%, transparent 25%, transparent 75%, rgba(253, 230, 138, 0.1) 75%),
+        radial-gradient(circle at 80% 20%, rgba(217, 119, 6, 0.38), transparent 55%);
+      background-size: 72px 72px, 36px 36px, 100% 100%;
+      animation: camoDriftDiagonal 52s linear infinite;
+    }
+
+    /* تمويه الصقور التكتيكي: شبكة رادار ليزرية وسداسية (Tactical Hex Radar) */
+    .theme-tactical-falcons {
+      --bg-base: #041016;
+      --bg-secondary: #0f2933;
+      --accent-primary: #06b6d4;
+      --accent-secondary: #34d399;
+      --camo-1: rgba(6, 182, 212, 0.32);
+      --camo-2: rgba(14, 116, 144, 0.42);
+      --camo-3: rgba(52, 211, 153, 0.22);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 50% 50%, transparent 0, transparent 22px, rgba(6, 182, 212, 0.2) 23px, transparent 24px),
+        linear-gradient(60deg, rgba(6, 182, 212, 0.14) 25%, transparent 25.5%, transparent 75%, rgba(6, 182, 212, 0.14) 75.5%),
+        linear-gradient(-60deg, rgba(52, 211, 153, 0.14) 25%, transparent 25.5%, transparent 75%, rgba(52, 211, 153, 0.14) 75.5%);
+      background-size: 60px 60px, 60px 104px, 60px 104px;
+      animation: camoRadarFlow 44s linear infinite;
+    }
+
+    /* تمويه رؤية 2030: أمواج طاقة مستقبلية (Futuristic Aurora Camo) */
+    .theme-vision-2030 {
+      --bg-base: #0a071d;
+      --bg-secondary: #1e164d;
+      --accent-primary: #8b5cf6;
+      --accent-secondary: #34d399;
+      --camo-1: rgba(139, 92, 246, 0.34);
+      --camo-2: rgba(79, 70, 229, 0.42);
+      --camo-3: rgba(52, 211, 153, 0.24);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 85%, rgba(52, 211, 153, 0.32) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.42) 0%, transparent 50%),
+        repeating-radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.12) 0, rgba(139, 92, 246, 0.12) 12px, transparent 12px, transparent 36px);
+      background-size: 100% 100%, 100% 100%, 140px 140px;
+      animation: camoPixelPulse 32s ease-in-out infinite alternate;
+    }
+
+    /* تمويه الحرس الملكي: أشرطة ملكية قرمزية وذهبية (Royal Crimson Stripes) */
+    .theme-royal-guard {
+      --bg-base: #14060b;
+      --bg-secondary: #2e111b;
+      --accent-primary: #f43f5e;
+      --accent-secondary: #fbbf24;
+      --camo-1: rgba(244, 63, 94, 0.32);
+      --camo-2: rgba(159, 18, 57, 0.44);
+      --camo-3: rgba(251, 191, 36, 0.24);
+      background-color: var(--bg-base);
+      background-image:
+        repeating-linear-gradient(-45deg, rgba(225, 29, 72, 0.2) 0px, rgba(225, 29, 72, 0.2) 18px, rgba(251, 191, 36, 0.1) 18px, rgba(251, 191, 36, 0.1) 24px, transparent 24px, transparent 54px),
+        radial-gradient(circle at 50% 20%, rgba(244, 63, 94, 0.34), transparent 60%);
+      background-size: 150px 150px, 100% 100%;
+      animation: camoDriftDiagonal 48s linear infinite;
+    }
+
+    /* تمويه الدرع البحري: موجات سونار عميقة (Naval Sonar Waves) */
+    .theme-naval-shield {
+      --bg-base: #030d1f;
+      --bg-secondary: #0b2447;
+      --accent-primary: #3b82f6;
+      --accent-secondary: #38bdf8;
+      --camo-1: rgba(59, 130, 246, 0.34);
+      --camo-2: rgba(29, 78, 216, 0.44);
+      --camo-3: rgba(56, 189, 248, 0.24);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 100% 150%, rgba(59, 130, 246, 0.24) 24%, transparent 25%, transparent 45%, rgba(56, 189, 248, 0.18) 46%, transparent 48%),
+        radial-gradient(circle at 0 150%, rgba(59, 130, 246, 0.24) 24%, transparent 25%, transparent 45%, rgba(56, 189, 248, 0.18) 46%, transparent 48%);
+      background-size: 90px 45px;
+      animation: camoRadarFlow 40s linear infinite;
+    }
+
+    /* تمويه النمر العربي: بقع عضوية جبلية (Arabian Leopard Organic Camo) */
+    .theme-arabian-leopard {
+      --bg-base: #16130b;
+      --bg-secondary: #2e2718;
+      --accent-primary: #eab308;
+      --accent-secondary: #a3e635;
+      --camo-1: rgba(234, 179, 8, 0.32);
+      --camo-2: rgba(161, 98, 7, 0.42);
+      --camo-3: rgba(163, 230, 53, 0.22);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 25% 30%, rgba(234, 179, 8, 0.26) 10%, transparent 12%),
+        radial-gradient(circle at 75% 70%, rgba(163, 230, 53, 0.2) 12%, transparent 14%),
+        radial-gradient(circle at 55% 20%, rgba(161, 98, 7, 0.38) 15%, transparent 18%);
+      background-size: 110px 110px, 130px 130px, 90px 90px;
+      animation: camoPixelPulse 38s ease-in-out infinite alternate;
+    }
+
+    @keyframes camoDriftDiagonal {
+      0% { background-position: 0 0, 0 0, 0 0; }
+      100% { background-position: 0 0, 180px 180px, 180px 0; }
+    }
+    @keyframes camoRadarFlow {
+      0% { background-position: 0 0, 0 0, 0 0; }
+      100% { background-position: 0 120px, 60px 104px, -60px 104px; }
+    }
+    @keyframes camoPixelPulse {
+      0% { background-size: 64px 64px, 48px 48px, 100% 100%; }
+      100% { background-size: 74px 74px, 56px 56px, 110% 110%; }
+    }
+
+    .radar-sweep-ring {
+      border: 2px dashed var(--accent-primary);
+      background: conic-gradient(from 0deg, var(--camo-1), transparent 40%, transparent 100%);
+      animation: spinSlow 45s linear infinite;
     }
 
     /* تمويه الحد الجنوبي: تمويه رقمي عسكري متقاطع (Digital Pixel Camo) */
@@ -208,7 +351,12 @@
         linear-gradient(145deg, rgba(15, 23, 42, 0.86), rgba(4, 15, 24, 0.94));
       border: 1.5px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(14px);
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease, border-color 0.38s ease;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease, border-color 0.6s ease;
+    }
+    .camo-card:hover {
+      transform: translateY(-3px) scale(1.008);
+      border-color: var(--accent-secondary);
+      box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.65), 0 0 20px var(--camo-1);
     }
     .camo-card:hover {
       transform: translateY(-5px) scale(1.015);
@@ -292,7 +440,319 @@
       clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0 50%);
       box-shadow: 0 14px 40px -8px rgba(0, 0, 0, 0.75), 0 0 28px var(--camo-1);
       overflow: hidden;
-      animation: plateCamoFlow 10s linear infinite;
+      animation: plateCamoFlow 24s linear infinite;
+    }
+    @keyframes plateCamoFlow {
+      0% { background-position: 0 0, 0 0; }
+      100% { background-position: 160px 0, 0 0; }
+    }
+    .kinetic-title-plate::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.24) 50%, transparent 70%);
+      transform: translateX(120%);
+      animation: titleLightSweep 6.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes titleLightSweep {
+      0%, 40% { transform: translateX(120%); }
+      85%, 100% { transform: translateX(-120%); }
+    }
+
+    /* تعبئة تمويهية متحركة داخل حروف العنوان نفسه */
+    .camo-text-fill {
+      background-image: linear-gradient(
+        110deg,
+        #ffffff 0%,
+        #ffffff 25%,
+        var(--accent-secondary) 42%,
+        var(--accent-primary) 58%,
+        #ffffff 75%,
+        #ffffff 100%
+      );
+      background-size: 260% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent !important;
+      animation: camoTextShimmer 8.5s ease-in-out infinite;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.55));
+    }
+    @keyframes camoTextShimmer {
+      0% { background-position: 200% center; }
+      100% { background-position: -60% center; }
+    }
+
+    /* لوحة النص التعريفي الكامل بتمويه زجاجي حركي */
+    .kinetic-desc-camo {
+      position: relative;
+      background:
+        radial-gradient(circle at 15% 50%, var(--camo-1), transparent 55%),
+        radial-gradient(circle at 85% 50%, var(--camo-2), transparent 55%),
+        rgba(2, 6, 23, 0.62);
+      border-right: 3px solid var(--accent-primary);
+      border-left: 3px solid var(--accent-secondary);
+      overflow: hidden;
+      animation: descCamoBreathe 9s ease-in-out infinite alternate;
+    }
+    .kinetic-desc-camo::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      transform: translateX(250%);
+      animation: descScannerSweep 9.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes descCamoBreathe {
+      0% { box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45); transform: translateY(0); }
+      100% { box-shadow: 0 10px 28px var(--camo-1); transform: translateY(-1px); }
+    }
+    @keyframes descScannerSweep {
+      0%, 35% { transform: translateX(250%); }
+      85%, 100% { transform: translateX(-250%); }
+    }
+
+    /* ظهور متتابع للنصوص الكاملة والفقرات والبطاقات بهدوء ونعومة */
+    .kinetic-block-reveal {
+      opacity: 0;
+      animation: blockRevealUp 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: var(--b-delay, 0.14s);
+    }
+    @keyframes blockRevealUp {
+      0% { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(4px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    .kinetic-subtitle-ribbon {
+      display: inline-block;
+      padding: 0.42rem 1.45rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(2, 6, 23, 0.82), var(--camo-2), rgba(2, 6, 23, 0.82));
+      border: 1.5px solid var(--accent-secondary);
+      box-shadow: 0 0 22px var(--camo-1);
+      animation: subtitleFloatPulse 6s ease-in-out infinite alternate;
+    }
+    @keyframes subtitleFloatPulse {
+      0% { transform: translateY(0px); box-shadow: 0 0 12px var(--camo-1); }
+      100% { transform: translateY(-2px); box-shadow: 0 0 22px var(--camo-2); }
+    }
+
+    .kinetic-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: wordSpringIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: var(--w-delay, 0.06s);
+    }
+    @keyframes wordSpringIn {
+      0% { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    /* نمط 6: نبض تمويهي ناعم للنص الكامل */
+    .text-motion-camo-pulse .kinetic-word {
+      animation: camoWordPulseIn 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: var(--w-delay, 0.06s);
+    }
+    @keyframes camoWordPulseIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(10px); filter: blur(5px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+    }
+
+    .text-motion-laser .kinetic-word {
+      animation: laserReveal 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: var(--w-delay, 0.06s);
+    }
+    @keyframes laserReveal {
+      0% { opacity: 0; transform: translateX(16px); filter: blur(4px); }
+      100% { opacity: 1; transform: translateX(0); filter: blur(0); }
+    }
+
+    .text-motion-cinema .kinetic-word {
+      animation: cinemaGlowIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: var(--w-delay, 0.1s);
+    }
+    @keyframes cinemaGlowIn {
+      0% { opacity: 0; transform: scale(1.08) translateY(-6px); filter: blur(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+    }
+
+    .text-motion-wave .kinetic-word {
+      animation: waveCascadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: var(--w-delay, 0.08s);
+    }
+    @keyframes waveCascadeIn {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .text-motion-flip .kinetic-word {
+      animation: verticalFlipIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: var(--w-delay, 0.07s);
+    }
+    @keyframes verticalFlipIn {
+      0% { opacity: 0; transform: perspective(800px) rotateY(32deg) translateY(8px); }
+      100% { opacity: 1; transform: perspective(800px) rotateY(0deg) translateY(0); }
+    }
+
+    /* ==========================================================================
+       4. محرك الانتقالات الهادئة والناعمة والمريحة للعين (Smooth & Calm Transitions)
+    ========================================================================== */
+    .stage-3d-perspective {
+      perspective: 2200px;
+      transform-style: preserve-3d;
+    }
+
+    /* انسياب وتلاشي ناعم جداً (Calm Silk Glide) */
+    @keyframes calmGlideOut {
+      0% { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
+      100% { opacity: 0; transform: translateX(28px) scale(0.985); filter: blur(4px); }
+    }
+    @keyframes calmGlideIn {
+      0% { opacity: 0; transform: translateX(-28px) scale(0.985); filter: blur(4px); }
+      100% { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
+    }
+    .anim-out-calm-glide { animation: calmGlideOut 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .anim-in-calm-glide { animation: calmGlideIn 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* بوابات الدرع التمويهي والستائر الملكية بانسيابية هادئة */
+    .door-left-active {
+      animation: doorLeftSlam 1.35s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+    .door-right-active {
+      animation: doorRightSlam 1.35s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+    @keyframes doorLeftSlam {
+      0% { transform: translateX(-100%); opacity: 0.7; }
+      45% { transform: translateX(0%); opacity: 0.96; }
+      55% { transform: translateX(0%); opacity: 0.96; }
+      100% { transform: translateX(-100%); opacity: 0.7; }
+    }
+    @keyframes doorRightSlam {
+      0% { transform: translateX(100%); opacity: 0.7; }
+      45% { transform: translateX(0%); opacity: 0.96; }
+      55% { transform: translateX(0%); opacity: 0.96; }
+      100% { transform: translateX(100%); opacity: 0.7; }
+    }
+
+    .curtain-left-active {
+      animation: curtainLeftSweep 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .curtain-right-active {
+      animation: curtainRightSweep 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes curtainLeftSweep {
+      0% { transform: translateX(-100%); opacity: 0.6; }
+      48% { transform: translateX(0%); opacity: 0.95; }
+      100% { transform: translateX(-100%); opacity: 0.6; }
+    }
+    @keyframes curtainRightSweep {
+      0% { transform: translateX(100%); opacity: 0.6; }
+      48% { transform: translateX(0%); opacity: 0.95; }
+      100% { transform: translateX(100%); opacity: 0.6; }
+    }
+
+    /* 1. تقليب صفحات الكتاب الهادئ والناعم */
+    @keyframes pageFlipOut {
+      0% { opacity: 1; transform-origin: right center; transform: rotateY(0deg) scale(1); }
+      100% { opacity: 0; transform-origin: right center; transform: rotateY(-48deg) scale(0.96); filter: blur(3px); }
+    }
+    @keyframes pageFlipIn {
+      0% { opacity: 0; transform: scale(0.97) rotateY(10deg); filter: blur(3px); }
+      100% { opacity: 1; transform: scale(1) rotateY(0deg); filter: blur(0); }
+    }
+    .anim-out-page-flip { animation: pageFlipOut 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .anim-in-page-flip { animation: pageFlipIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* 2. التأرجح المسرحي الهادئ */
+    @keyframes carouselOut {
+      0% { opacity: 1; transform: translateX(0) translateZ(0) rotateY(0deg) scale(1); }
+      100% { opacity: 0; transform: translateX(26%) translateZ(-120px) rotateY(-18deg) scale(0.92); filter: blur(4px); }
+    }
+    @keyframes carouselIn {
+      0% { opacity: 0; transform: translateX(-26%) translateZ(-120px) rotateY(18deg) scale(0.92); filter: blur(4px); }
+      100% { opacity: 1; transform: translateX(0) translateZ(0) rotateY(0deg) scale(1); filter: blur(0); }
+    }
+    .anim-out-3d-carousel { animation: carouselOut 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .anim-in-3d-carousel { animation: carouselIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* 3. الطي الهندسي الناعم */
+    @keyframes origamiOut {
+      0% { opacity: 1; transform-origin: top center; transform: rotateX(0deg) scaleY(1); }
+      100% { opacity: 0; transform-origin: top center; transform: rotateX(34deg) scaleY(0.88) translateY(-16px); filter: blur(3px); }
+    }
+    @keyframes origamiIn {
+      0% { opacity: 0; transform-origin: bottom center; transform: rotateX(-34deg) scaleY(0.88) translateY(16px); filter: blur(3px); }
+      100% { opacity: 1; transform-origin: bottom center; transform: rotateX(0deg) scaleY(1) translateY(0); filter: blur(0); }
+    }
+    .anim-out-origami-fold { animation: origamiOut 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .anim-in-origami-fold { animation: origamiIn 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* 4. الانزلاق القطري الهادئ */
+    @keyframes slashOut {
+      0% { opacity: 1; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(24px, -16px) scale(0.97); filter: blur(4px); }
+    }
+    @keyframes slashIn {
+      0% { opacity: 0; transform: translate(-24px, 16px) scale(0.97); filter: blur(4px); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1); filter: blur(0); }
+    }
+    .anim-out-diagonal-slash { animation: slashOut 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .anim-in-diagonal-slash { animation: slashIn 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* 5. التلاشي العميق الناعم (Soft Depth Fade) */
+    @keyframes vortexOut {
+      0% { opacity: 1; transform: scale(1); filter: blur(0); }
+      100% { opacity: 0; transform: scale(0.95); filter: blur(6px); }
+    }
+    @keyframes vortexIn {
+      0% { opacity: 0; transform: scale(1.04); filter: blur(6px); }
+      100% { opacity: 1; transform: scale(1); filter: blur(0); }
+    }
+    .anim-out-vortex-spin { animation: vortexOut 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .anim-in-vortex-spin { animation: vortexIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* 6. الانسياب العمودي الهادئ (Calm Wave Rise) */
+    @keyframes waveSplitOut {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-22px) scale(0.985); filter: blur(4px); }
+    }
+    @keyframes waveSplitIn {
+      0% { opacity: 0; transform: translateY(22px) scale(0.985); filter: blur(4px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    .anim-out-wave-split { animation: waveSplitOut 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .anim-in-wave-split { animation: waveSplitIn 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* موجة الرادار الهادئة عند الانتقال */
+    .radar-pulse-active {
+      animation: radarRingExpand 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes radarRingExpand {
+      0% { opacity: 0.55; transform: scale(0.2); border-width: 6px; }
+      100% { opacity: 0; transform: scale(2.1); border-width: 1px; }
+    }
+
+    /* موجة ضوئية ناعمة في موضع النقر */
+    .click-ripple-wave {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      margin-left: -12px;
+      margin-top: -12px;
+      border-radius: 9999px;
+      border: 2px solid var(--accent-secondary);
+      background: radial-gradient(circle, var(--camo-1), transparent 70%);
+      pointer-events: none;
+      z-index: 35;
+      animation: clickRippleAnim 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes clickRippleAnim {
+      0% { transform: scale(0.4); opacity: 0.7; }
+      100% { transform: scale(6.5); opacity: 0; }
     }
     @keyframes plateCamoFlow {
       0% { background-position: 0 0, 0 0; }
@@ -943,27 +1403,17 @@
           <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
             <h3 class="font-black text-amber-300">تأثيرات التنقل بين الصفحات</h3>
             <select id="selTransition" onchange="setTransitionStyle(this.value)" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white font-extrabold">
-              <option value="auto-distinct">✨ تنوع تلقائي ذكي (9 حركات مختلفة لكل صفحة)</option>
-              <option value="trans-blast-doors">🛡️ بوابات الدرع التمويهي المزدوجة</option>
-              <option value="trans-page-flip">📖 تقليب صفحات الكتاب ثلاثي الأبعاد</option>
-              <option value="trans-royal-curtains">🎭 الستائر الملكية الفاخرة</option>
-              <option value="trans-radar-iris">📡 الانفجار الراداري الدائري</option>
-              <option value="trans-3d-carousel">🎠 التأرجح المسرحي ثلاثي الأبعاد</option>
-              <option value="trans-origami-fold">📐 الطي الهندسي المرن</option>
-              <option value="trans-diagonal-slash">⚡ الانزلاق القطري الوميضي</option>
-              <option value="trans-vortex-spin">🌀 الدوامة المنظورية السينمائية</option>
-              <option value="trans-wave-split">🌊 التموج الصاعد الانسيابي</option>
-            </select>
-            <button onclick="previewCurrentTransition()" class="w-full py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-black">
-              اختبار حركة الانتقال الآن
-
-              <option value="trans-blast-doors">🛡️ بوابات الدرع التمويهي المزدوجة</option>
-              <option value="trans-page-flip">📖 تقليب صفحات الكتاب ثلاثي الأبعاد</option>
-              <option value="trans-royal-curtains">🎭 الستائر الملكية الفاخرة</option>
-              <option value="trans-radar-iris">📡 الانفجار الراداري الدائري</option>
-              <option value="trans-3d-carousel">🎠 التأرجح المسرحي ثلاثي الأبعاد</option>
-              <option value="trans-origami-fold">📐 الطي الهندسي المرن</option>
-              <option value="trans-diagonal-slash">⚡ الانزلاق القطري السريع</option>
+              <option value="trans-calm-glide">✨ انتقال هادئ وانسيابي ناعم (موصى به)</option>
+              <option value="auto-distinct">🌿 تنوع هادئ ومريح بين الحركات الناعمة</option>
+              <option value="trans-wave-split">🌊 انسياب عمودي ناعم</option>
+              <option value="trans-vortex-spin">🌫️ تلاشي ضبابي عميق وهادئ</option>
+              <option value="trans-page-flip">📖 تقليب صفحات ناعم ومريح</option>
+              <option value="trans-3d-carousel">🎠 انزلاق مسرحي هادئ</option>
+              <option value="trans-origami-fold">📐 طي هندسي لطيف</option>
+              <option value="trans-diagonal-slash">🍃 انزلاق قطري هادئ</option>
+              <option value="trans-royal-curtains">🎭 ستائر ملكية ناعمة</option>
+              <option value="trans-blast-doors">🛡️ بوابات تمويهية هادئة</option>
+              <option value="trans-radar-iris">📡 موجة رادارية لطيفة</option>
             </select>
             <button onclick="previewCurrentTransition()" class="w-full py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-black">
               اختبار حركة الانتقال الآن
@@ -1105,27 +1555,26 @@
     ];
 
     const DISTINCT_TRANSITIONS = [
-      'trans-blast-doors',
+      'trans-calm-glide',
+      'trans-wave-split',
+      'trans-vortex-spin',
       'trans-page-flip',
-      'trans-royal-curtains',
-      'trans-radar-iris',
       'trans-3d-carousel',
       'trans-origami-fold',
-      'trans-diagonal-slash',
-      'trans-vortex-spin',
-      'trans-wave-split'
+      'trans-diagonal-slash'
     ];
 
     const TRANSITION_LABELS = {
-      'trans-blast-doors': 'بوابات الدرع التمويهي المزدوجة',
-      'trans-page-flip': 'تقليب صفحات الكتاب ثلاثي الأبعاد',
-      'trans-royal-curtains': 'الستائر الملكية الفاخرة',
-      'trans-radar-iris': 'الانفجار الراداري الدائري',
-      'trans-3d-carousel': 'التأرجح المسرحي ثلاثي الأبعاد',
-      'trans-origami-fold': 'الطي الهندسي المرن',
-      'trans-diagonal-slash': 'الانزلاق القطري الوميضي',
-      'trans-vortex-spin': 'الدوامة المنظورية السينمائية',
-      'trans-wave-split': 'التموج الصاعد الانسيابي'
+      'trans-calm-glide': 'انتقال هادئ وانسيابي ناعم',
+      'trans-blast-doors': 'بوابات تمويهية هادئة',
+      'trans-page-flip': 'تقليب صفحات ناعم ومريح',
+      'trans-royal-curtains': 'ستائر ملكية ناعمة',
+      'trans-radar-iris': 'موجة رادارية لطيفة',
+      'trans-3d-carousel': 'انزلاق مسرحي هادئ',
+      'trans-origami-fold': 'طي هندسي لطيف',
+      'trans-diagonal-slash': 'انزلاق قطري هادئ',
+      'trans-vortex-spin': 'تلاشي ضبابي عميق وهادئ',
+      'trans-wave-split': 'انسياب عمودي ناعم'
     };
 
     const DISTINCT_TEXT_MOTIONS = [
@@ -1317,8 +1766,8 @@
     let state = {
       theme: 'theme-royal-green',
       shape: 'auto-distinct',
-      transition: 'auto-distinct',
-      textMotion: 'auto-distinct',
+      transition: 'trans-calm-glide',
+      textMotion: 'text-motion-camo-pulse',
       currentIndex: 0,
       slides: JSON.parse(JSON.stringify(NATIONAL_PRESETS.nationalDay.slides)),
       meta: {
@@ -1602,6 +2051,7 @@
 
       if (!inTarget) return;
       const inClasses = [
+        'anim-in-calm-glide',
         'anim-in-page-flip',
         'anim-in-3d-carousel',
         'anim-in-origami-fold',
@@ -1610,6 +2060,7 @@
         'anim-in-wave-split'
       ];
       const outClasses = [
+        'anim-out-calm-glide',
         'anim-out-page-flip',
         'anim-out-3d-carousel',
         'anim-out-origami-fold',
@@ -1639,7 +2090,10 @@
         outLayer.innerHTML = `<div class="w-full max-w-6xl mx-auto">${oldHTML}</div>`;
         outLayer.classList.remove('hidden', ...outClasses);
         void outLayer.offsetWidth;
-        if (transType === 'trans-page-flip') {
+        if (transType === 'trans-calm-glide') {
+          outLayer.classList.add('anim-out-calm-glide');
+          inTarget.classList.add('anim-in-calm-glide');
+        } else if (transType === 'trans-page-flip') {
           outLayer.classList.add('anim-out-page-flip');
           inTarget.classList.add('anim-in-page-flip');
         } else if (transType === 'trans-origami-fold') {
@@ -1662,7 +2116,7 @@
         outLayer._t = setTimeout(() => {
           outLayer.classList.add('hidden');
           outLayer.innerHTML = '';
-        }, 860);
+        }, 1220);
       }
     }
 
@@ -1715,8 +2169,9 @@
       const target = document.getElementById('slideCanvasTarget');
       if (!target) return;
       const rect = e.currentTarget.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
-      const y = ((e.clientY - rect.top) / rect.height - 0.5) * -6;
+      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2.2;
+      const y = ((e.clientY - rect.top) / rect.height - 0.5) * -2.2;
+      target.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
       target.style.transform = `rotateY(${x.toFixed(2)}deg) rotateX(${y.toFixed(2)}deg)`;
     }
 
