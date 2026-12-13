@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نحلم ونحقق.. مسيرة مجد وعطاء</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;800;900&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-base: #04150f;
+      --bg-secondary: #0a291e;
+      --accent-primary: #10b981;
+      --accent-secondary: #fbbf24;
+      --text-primary: #f8fafc;
+      --text-muted: #cbd5e1;
+      --camo-1: rgba(16, 185, 129, 0.24);
+      --camo-2: rgba(4, 120, 87, 0.34);
+      --camo-3: rgba(251, 191, 36, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      background-color: #020617;
+      color: #f8fafc;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ==========================================================================
+       1. الثيمات والتمويهات الوطنية والتكتيكية المختلفة كلياً (Distinct Camo Patterns)
+    ========================================================================== */
+    .theme-royal-green {
+      --bg-base: #02140d;
+      --bg-secondary: #063826;
+      --accent-primary: #10b981;
+      --accent-secondary: #fbbf24;
+      --camo-1: rgba(16, 185, 129, 0.32);
+      --camo-2: rgba(5, 150, 105, 0.42);
+      --camo-3: rgba(251, 191, 36, 0.2);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse at 20% 20%, rgba(16, 185, 129, 0.38) 0%, transparent 52%),
+        radial-gradient(ellipse at 80% 80%, rgba(251, 191, 36, 0.22) 0%, transparent 52%),
+        repeating-linear-gradient(120deg, rgba(16, 185, 129, 0.1) 0px, rgba(16, 185, 129, 0.1) 28px, transparent 28px, transparent 64px);
+      background-size: 100% 100%, 100% 100%, 180px 180px;
+      animation: camoDriftDiagonal 20s linear infinite;
+    }
+
+    /* تمويه الحد الجنوبي: تمويه رقمي عسكري متقاطع (Digital Pixel Camo) */
+    .theme-southern-border {
+      --bg-base: #19120a;
+      --bg-secondary: #362815;
+      --accent-primary: #f59e0b;
+      --accent-secondary: #38bdf8;
+      --camo-1: rgba(217, 119, 6, 0.36);
+      --camo-2: rgba(120, 53, 15, 0.48);
+      --camo-3: rgba(56, 189, 248, 0.2);
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(90deg, rgba(180, 83, 9, 0.26) 25%, transparent 25%, transparent 50%, rgba(120, 53, 15, 0.36) 50%, rgba(120, 53, 15, 0.36) 75%, transparent 75%),
+        linear-gradient(0deg, rgba(245, 158, 11, 0.18) 25%, transparent 25%, transparent 50%, rgba(69, 26, 3, 0.48) 50%, rgba(69, 26, 3, 0.48) 75%, transparent 75%),
+        radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.26), transparent 65%);
+      background-size: 64px 64px, 48px 48px, 100% 100%;
+      animation: camoPixelPulse 14s ease-in-out infinite alternate;
+    }
+
+    /* تمويه يوم التأسيس: نقوش الدرعية والسدو النجدي الهندسي (Sadu & Diriyah Geometric) */
+    .theme-founding-day {
+      --bg-base: #1a0d08;
+      --bg-secondary: #3b1f14;
+      --accent-primary: #d97706;
+      --accent-secondary: #fde68a;
+      --camo-1: rgba(180, 83, 9, 0.36);
+      --camo-2: rgba(146, 64, 14, 0.46);
+      --camo-3: rgba(253, 230, 138, 0.24);
+      background-color: var(--bg-base);
+      background-image:
+        repeating-conic-gradient(from 45deg at 50% 50%, rgba(217, 119, 6, 0.2) 0deg 90deg, transparent 90deg 180deg),
+        linear-gradient(45deg, rgba(253, 230, 138, 0.1) 25%, transparent 25%, transparent 75%, rgba(253, 230, 138, 0.1) 75%),
+        radial-gradient(circle at 80% 20%, rgba(217, 119, 6, 0.38), transparent 55%);
+      background-size: 72px 72px, 36px 36px, 100% 100%;
+      animation: camoDriftDiagonal 24s linear infinite;
+    }
+
+    /* تمويه الصقور التكتيكي: شبكة رادار ليزرية وسداسية (Tactical Hex Radar) */
+    .theme-tactical-falcons {
+      --bg-base: #041016;
+      --bg-secondary: #0f2933;
+      --accent-primary: #06b6d4;
+      --accent-secondary: #34d399;
+      --camo-1: rgba(6, 182, 212, 0.32);
+      --camo-2: rgba(14, 116, 144, 0.42);
+      --camo-3: rgba(52, 211, 153, 0.22);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 50% 50%, transparent 0, transparent 22px, rgba(6, 182, 212, 0.2) 23px, transparent 24px),
+        linear-gradient(60deg, rgba(6, 182, 212, 0.14) 25%, transparent 25.5%, transparent 75%, rgba(6, 182, 212, 0.14) 75.5%),
+        linear-gradient(-60deg, rgba(52, 211, 153, 0.14) 25%, transparent 25.5%, transparent 75%, rgba(52, 211, 153, 0.14) 75.5%);
+      background-size: 60px 60px, 60px 104px, 60px 104px;
+      animation: camoRadarFlow 18s linear infinite;
+    }
+
+    /* تمويه رؤية 2030: أمواج طاقة مستقبلية (Futuristic Aurora Camo) */
+    .theme-vision-2030 {
+      --bg-base: #0a071d;
+      --bg-secondary: #1e164d;
+      --accent-primary: #8b5cf6;
+      --accent-secondary: #34d399;
+      --camo-1: rgba(139, 92, 246, 0.34);
+      --camo-2: rgba(79, 70, 229, 0.42);
+      --camo-3: rgba(52, 211, 153, 0.24);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 85%, rgba(52, 211, 153, 0.32) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.42) 0%, transparent 50%),
+        repeating-radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.12) 0, rgba(139, 92, 246, 0.12) 12px, transparent 12px, transparent 36px);
+      background-size: 100% 100%, 100% 100%, 140px 140px;
+      animation: camoPixelPulse 14s ease-in-out infinite alternate;
+    }
+
+    /* تمويه الحرس الملكي: أشرطة ملكية قرمزية وذهبية (Royal Crimson Stripes) */
+    .theme-royal-guard {
+      --bg-base: #14060b;
+      --bg-secondary: #2e111b;
+      --accent-primary: #f43f5e;
+      --accent-secondary: #fbbf24;
+      --camo-1: rgba(244, 63, 94, 0.32);
+      --camo-2: rgba(159, 18, 57, 0.44);
+      --camo-3: rgba(251, 191, 36, 0.24);
+      background-color: var(--bg-base);
+      background-image:
+        repeating-linear-gradient(-45deg, rgba(225, 29, 72, 0.2) 0px, rgba(225, 29, 72, 0.2) 18px, rgba(251, 191, 36, 0.1) 18px, rgba(251, 191, 36, 0.1) 24px, transparent 24px, transparent 54px),
+        radial-gradient(circle at 50% 20%, rgba(244, 63, 94, 0.34), transparent 60%);
+      background-size: 150px 150px, 100% 100%;
+      animation: camoDriftDiagonal 22s linear infinite;
+    }
+
+    /* تمويه الدرع البحري: موجات سونار عميقة (Naval Sonar Waves) */
+    .theme-naval-shield {
+      --bg-base: #030d1f;
+      --bg-secondary: #0b2447;
+      --accent-primary: #3b82f6;
+      --accent-secondary: #38bdf8;
+      --camo-1: rgba(59, 130, 246, 0.34);
+      --camo-2: rgba(29, 78, 216, 0.44);
+      --camo-3: rgba(56, 189, 248, 0.24);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 100% 150%, rgba(59, 130, 246, 0.24) 24%, transparent 25%, transparent 45%, rgba(56, 189, 248, 0.18) 46%, transparent 48%),
+        radial-gradient(circle at 0 150%, rgba(59, 130, 246, 0.24) 24%, transparent 25%, transparent 45%, rgba(56, 189, 248, 0.18) 46%, transparent 48%);
+      background-size: 90px 45px;
+      animation: camoRadarFlow 16s linear infinite;
+    }
+
+    /* تمويه النمر العربي: بقع عضوية جبلية (Arabian Leopard Organic Camo) */
+    .theme-arabian-leopard {
+      --bg-base: #16130b;
+      --bg-secondary: #2e2718;
+      --accent-primary: #eab308;
+      --accent-secondary: #a3e635;
+      --camo-1: rgba(234, 179, 8, 0.32);
+      --camo-2: rgba(161, 98, 7, 0.42);
+      --camo-3: rgba(163, 230, 53, 0.22);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 25% 30%, rgba(234, 179, 8, 0.26) 10%, transparent 12%),
+        radial-gradient(circle at 75% 70%, rgba(163, 230, 53, 0.2) 12%, transparent 14%),
+        radial-gradient(circle at 55% 20%, rgba(161, 98, 7, 0.38) 15%, transparent 18%);
+      background-size: 110px 110px, 130px 130px, 90px 90px;
+      animation: camoPixelPulse 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes camoDriftDiagonal {
+      0% { background-position: 0 0, 0 0, 0 0; }
+      100% { background-position: 0 0, 180px 180px, 180px 0; }
+    }
+    @keyframes camoRadarFlow {
+      0% { background-position: 0 0, 0 0, 0 0; }
+      100% { background-position: 0 120px, 60px 104px, -60px 104px; }
+    }
+    @keyframes camoPixelPulse {
+      0% { background-size: 64px 64px, 48px 48px, 100% 100%; }
+      100% { background-size: 84px 84px, 64px 64px, 125% 125%; }
+    }
+
+    .radar-sweep-ring {
+      border: 2px dashed var(--accent-primary);
+      background: conic-gradient(from 0deg, var(--camo-1), transparent 40%, transparent 100%);
+      animation: spinSlow 18s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ==========================================================================
+       2. الأشكال الهندسية والتمويهية المختلفة كلياً للمربعات (8 Distinct Card Shapes)
+    ========================================================================== */
+    .camo-card {
+      position: relative;
+      background:
+        radial-gradient(circle at 90% 10%, var(--camo-1), transparent 55%),
+        linear-gradient(145deg, rgba(15, 23, 42, 0.86), rgba(4, 15, 24, 0.94));
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(14px);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease, border-color 0.38s ease;
+    }
+    .camo-card:hover {
+      transform: translateY(-5px) scale(1.015);
+      border-color: var(--accent-secondary);
+      box-shadow: 0 20px 42px -12px rgba(0, 0, 0, 0.7), 0 0 25px var(--camo-1);
+    }
+
+    /* 1. درع تكتيكي مشطوف الثمان زوايا */
+    .shape-shield-camo {
+      clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
+      border-right: 4px solid var(--accent-primary);
+      border-left: 4px solid var(--accent-secondary);
+    }
+
+    /* 2. جناح صقر مائل (Falcon Wing Parallelogram) */
+    .shape-falcon-wing {
+      clip-path: polygon(24px 0, 100% 0, calc(100% - 24px) 100%, 0 100%);
+      border-top: 3px solid var(--accent-secondary);
+      border-bottom: 3px solid var(--accent-primary);
+      padding-right: 2rem !important;
+      padding-left: 2rem !important;
+    }
+
+    /* 3. بوابة قصر الدرعية المدرجة (Diriyah Stepped Arch) */
+    .shape-diriyah-gate {
+      clip-path: polygon(0 22px, 22px 22px, 22px 0, calc(100% - 22px) 0, calc(100% - 22px) 22px, 100% 22px, 100% 100%, 0 100%);
+      border-bottom: 4px solid var(--accent-secondary);
+      background-image:
+        repeating-linear-gradient(90deg, var(--camo-3) 0px, var(--camo-3) 10px, transparent 10px, transparent 22px),
+        linear-gradient(160deg, rgba(24, 14, 8, 0.9), rgba(10, 6, 4, 0.95));
+    }
+
+    /* 4. شارة قيادة عسكرية (Military Chevron Banner) */
+    .shape-chevron-badge {
+      clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 0 100%, 16px 50%);
+      border-top: 2px solid var(--accent-primary);
+      padding-right: 2.2rem !important;
+      padding-left: 2.2rem !important;
+    }
+
+    /* 5. مضلع ماسي مزدوج القطع (Diamond Cut HUD) */
+    .shape-tactical-bevel {
+      clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 30px 100%, 0 calc(100% - 30px));
+      border-top: 3px solid var(--accent-secondary);
+    }
+
+    /* 6. قوس تراثي ملكي مزدوج (Royal Dome Arch) */
+    .shape-royal-arch {
+      border-radius: 42px 42px 12px 12px;
+      border-top: 4px solid var(--accent-secondary);
+      border-bottom: 3px solid var(--accent-primary);
+    }
+
+    /* 7. كبسولة مستقبلية غير متماثلة (Asymmetric Cyber Leaf) */
+    .shape-cyber-leaf {
+      border-radius: 36px 6px 36px 6px;
+      border-right: 4px solid var(--accent-primary);
+      border-top: 2px solid var(--accent-secondary);
+    }
+
+    /* 8. جوهرة سداسية مدرعة (Armored Jewel) */
+    .shape-hex-armor {
+      clip-path: polygon(22px 0%, calc(100% - 22px) 0%, 100% 50%, calc(100% - 22px) 100%, 22px 100%, 0% 50%);
+      padding-right: 2.1rem !important;
+      padding-left: 2.1rem !important;
+    }
+
+    /* ==========================================================================
+       3. أشكال وحركات النصوص الفيزيائية الجذابة (Kinetic Camo Typography)
+    ========================================================================== */
+    .kinetic-title-plate {
+      position: relative;
+      display: inline-block;
+      padding: 0.65rem 1.75rem;
+      background: linear-gradient(120deg, var(--camo-2), rgba(15, 23, 42, 0.72), var(--camo-1));
+      border-right: 4px solid var(--accent-secondary);
+      border-left: 4px solid var(--accent-primary);
+      clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%);
+      box-shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+    .kinetic-title-plate::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.24) 50%, transparent 65%);
+      transform: translateX(120%);
+      animation: titleLightSweep 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes titleLightSweep {
+      0%, 40% { transform: translateX(120%); }
+      75%, 100% { transform: translateX(-120%); }
+    }
+
+    .kinetic-subtitle-ribbon {
+      display: inline-block;
+      padding: 0.38rem 1.35rem;
+      border-radius: 999px;
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid var(--accent-secondary);
+      box-shadow: 0 0 18px var(--camo-1);
+      animation: subtitleFloatPulse 3.6s ease-in-out infinite alternate;
+    }
+    @keyframes subtitleFloatPulse {
+      0% { transform: translateY(0px); box-shadow: 0 0 12px var(--camo-1); }
+      100% { transform: translateY(-3px); box-shadow: 0 0 24px var(--camo-2); }
+    }
+
+    .kinetic-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(24px) scale(0.92);
+      animation: wordSpringIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--w-delay, 0.08s);
+    }
+    @keyframes wordSpringIn {
+      0% { opacity: 0; transform: translateY(30px) rotateX(-35deg) scale(0.86); filter: blur(6px); }
+      70% { opacity: 1; transform: translateY(-4px) rotateX(6deg) scale(1.04); filter: blur(0); }
+      100% { opacity: 1; transform: translateY(0) rotateX(0deg) scale(1); filter: blur(0); }
+    }
+
+    .text-motion-laser .kinetic-word {
+      animation: laserReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: var(--w-delay, 0.06s);
+    }
+    @keyframes laserReveal {
+      0% { opacity: 0; transform: translateX(36px) skewX(-14deg); text-shadow: 0 0 28px var(--accent-secondary); color: var(--accent-secondary); }
+      75% { opacity: 1; transform: translateX(-3px) skewX(3deg); text-shadow: 0 0 12px var(--accent-primary); }
+      100% { opacity: 1; transform: translateX(0) skewX(0deg); text-shadow: none; }
+    }
+
+    .text-motion-cinema .kinetic-word {
+      animation: cinemaGlowIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: var(--w-delay, 0.1s);
+    }
+    @keyframes cinemaGlowIn {
+      0% { opacity: 0; transform: scale(1.32) translateY(-12px); filter: blur(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+    }
+
+    .text-motion-wave .kinetic-word {
+      animation: waveCascadeIn 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: var(--w-delay, 0.08s);
+    }
+    @keyframes waveCascadeIn {
+      0% { opacity: 0; transform: translateY(28px) rotate(8deg); }
+      60% { opacity: 1; transform: translateY(-8px) rotate(-3deg); }
+      100% { opacity: 1; transform: translateY(0) rotate(0deg); }
+    }
+
+    .text-motion-flip .kinetic-word {
+      animation: verticalFlipIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--w-delay, 0.07s);
+    }
+    @keyframes verticalFlipIn {
+      0% { opacity: 0; transform: perspective(600px) rotateY(90deg) scale(0.85); }
+      100% { opacity: 1; transform: perspective(600px) rotateY(0deg) scale(1); }
+    }
+
+    /* ==========================================================================
+       4. محرك الانتقالات المسرحية الثلاثية الأبعاد (3D Stage Transitions)
+    ========================================================================== */
+    .stage-3d-perspective {
+      perspective: 1800px;
+      transform-style: preserve-3d;
+    }
+
+    /* بوابات الدرع التمويهي والستائر الملكية */
+    .door-left-active {
+      animation: doorLeftSlam 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    }
+    .door-right-active {
+      animation: doorRightSlam 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    }
+    @keyframes doorLeftSlam {
+      0% { transform: translateX(-100%); }
+      42% { transform: translateX(0%); }
+      58% { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
+    }
+    @keyframes doorRightSlam {
+      0% { transform: translateX(100%); }
+      42% { transform: translateX(0%); }
+      58% { transform: translateX(0%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .curtain-left-active {
+      animation: curtainLeftSweep 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .curtain-right-active {
+      animation: curtainRightSweep 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes curtainLeftSweep {
+      0% { transform: translateX(-100%) skewX(-6deg); }
+      45% { transform: translateX(0%) skewX(0deg); }
+      100% { transform: translateX(-100%) skewX(4deg); }
+    }
+    @keyframes curtainRightSweep {
+      0% { transform: translateX(100%) skewX(6deg); }
+      45% { transform: translateX(0%) skewX(0deg); }
+      100% { transform: translateX(100%) skewX(-4deg); }
+    }
+
+    /* 1. تقليب صفحات الكتاب ثلاثي الأبعاد مع ظل واقعي */
+    @keyframes pageFlipOut {
+      0% { opacity: 1; transform-origin: right center; transform: rotateY(0deg) scale(1); filter: brightness(1); }
+      50% { opacity: 0.7; transform-origin: right center; transform: rotateY(-58deg) scale(0.96); filter: brightness(0.65); }
+      100% { opacity: 0; transform-origin: right center; transform: rotateY(-115deg) scale(0.92); filter: brightness(0.35); }
+    }
+    @keyframes pageFlipIn {
+      0% { opacity: 0.2; transform: scale(0.92) translateZ(-80px) rotateY(12deg); filter: brightness(0.5); }
+      100% { opacity: 1; transform: scale(1) translateZ(0) rotateY(0deg); filter: brightness(1); }
+    }
+    .anim-out-page-flip { animation: pageFlipOut 0.85s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    .anim-in-page-flip { animation: pageFlipIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* 2. التأرجح المسرحي ثلاثي الأبعاد */
+    @keyframes carouselOut {
+      0% { opacity: 1; transform: translateX(0) translateZ(0) rotateY(0deg) scale(1); }
+      100% { opacity: 0; transform: translateX(70%) translateZ(-360px) rotateY(-55deg) scale(0.72); filter: blur(4px); }
+    }
+    @keyframes carouselIn {
+      0% { opacity: 0; transform: translateX(-70%) translateZ(-360px) rotateY(55deg) scale(0.72); filter: blur(4px); }
+      75% { opacity: 1; transform: translateX(2.5%) translateZ(22px) rotateY(-2.5deg) scale(1.015); filter: blur(0); }
+      100% { opacity: 1; transform: translateX(0) translateZ(0) rotateY(0deg) scale(1); filter: blur(0); }
+    }
+    .anim-out-3d-carousel { animation: carouselOut 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-in-3d-carousel { animation: carouselIn 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* 3. الطي الهندسي المرن */
+    @keyframes origamiOut {
+      0% { opacity: 1; transform-origin: top center; transform: rotateX(0deg) scaleY(1); }
+      100% { opacity: 0; transform-origin: top center; transform: rotateX(92deg) scaleY(0.35) translateY(-50px); filter: brightness(0.45); }
+    }
+    @keyframes origamiIn {
+      0% { opacity: 0; transform-origin: bottom center; transform: rotateX(-92deg) scaleY(0.35) translateY(50px); }
+      75% { opacity: 1; transform-origin: bottom center; transform: rotateX(6deg) scaleY(1.02) translateY(0); }
+      100% { opacity: 1; transform-origin: bottom center; transform: rotateX(0deg) scaleY(1) translateY(0); }
+    }
+    .anim-out-origami-fold { animation: origamiOut 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-in-origami-fold { animation: origamiIn 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* 4. الانفجار الراداري الدائري */
+    @keyframes radarOut {
+      0% { opacity: 1; transform: scale(1); filter: blur(0); }
+      100% { opacity: 0; transform: scale(1.32); filter: blur(10px); }
+    }
+    @keyframes radarIn {
+      0% { opacity: 0; transform: scale(0.65); filter: blur(8px); }
+      100% { opacity: 1; transform: scale(1); filter: blur(0); }
+    }
+    .anim-out-radar-iris { animation: radarOut 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-in-radar-iris { animation: radarIn 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* 5. الانزلاق القطري السريع */
+    @keyframes slashOut {
+      0% { opacity: 1; transform: translate(0, 0) skewX(0deg); }
+      100% { opacity: 0; transform: translate(45%, -25%) skewX(-12deg); }
+    }
+    @keyframes slashIn {
+      0% { opacity: 0; transform: translate(-45%, 25%) skewX(12deg); }
+      100% { opacity: 1; transform: translate(0, 0) skewX(0deg); }
+    }
+    .anim-out-diagonal-slash { animation: slashOut 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-in-diagonal-slash { animation: slashIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* موجة ضوئية تفاعلية عند النقر */
+    .click-ripple-ring {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      margin-left: -12px;
+      margin-top: -12px;
+      border-radius: 9999px;
+      border: 2.5px solid #fbbf24;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.75);
+      pointer-events: none;
+      z-index: 9999;
+      animation: clickRippleExpand 0.65s ease-out forwards;
+    }
+    @keyframes clickRippleExpand {
+      0% { transform: scale(0.4); opacity: 1; }
+      100% { transform: scale(5.5); opacity: 0; }
+    }
+
+    #stageContentViewport {
+      cursor: pointer;
+    }
+
+    /* تنسيقات الطباعة A4 */
+    @media print {
+      body { background: #fff !important; color: #000 !important; overflow: visible !important; }
+      #studioTopBar, #studioDrawer, #floatingBottomDock, #toastAlert, #presentationTopHud, #mainStageContainer {
+        display: none !important;
+      }
+      #printAllContainer {
+        display: block !important;
+      }
+      .print-page-a4 {
+        page-break-after: always;
+        break-after: page;
+        padding: 28px;
+        border: 2px solid #065f46;
+        margin-bottom: 16px;
+        border-radius: 16px;
+        background: #fff;
+        color: #0f172a;
+      }
+      .print-page-a4:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body class="h-screen w-screen overflow-hidden select-none">
+  <div id="stage" class="w-full h-full flex flex-col justify-between relative overflow-hidden theme-naval-shield">
+    <div class="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden z-0">
+      <div class="w-[75vw] h-[75vw] max-w-[850px] max-h-[850px] rounded-full radar-sweep-ring opacity-25"></div>
+    </div>
+    <div id="mechOverlay" class="absolute inset-0 pointer-events-none z-25 overflow-hidden flex">
+      <div id="dL" class="w-1/2 h-full -translate-x-full flex items-center justify-end pl-4" style="background: linear-gradient(135deg, #020617, var(--bg-base)); border-left: 3px solid var(--accent-secondary);">
+        <div class="px-3 py-2 rounded-l-2xl border border-r-0 text-2xl font-black" style="border-color: var(--accent-primary); color: var(--accent-secondary)">🇸🇦</div>
+      </div>
+      <div id="dR" class="w-1/2 h-full translate-x-full flex items-center justify-start pr-4" style="background: linear-gradient(225deg, #020617, var(--bg-base)); border-right: 3px solid var(--accent-primary);">
+        <div class="px-3 py-2 rounded-r-2xl border border-l-0 text-xs font-black" style="border-color: var(--accent-secondary); color: var(--text-primary)">المملكة العربية السعودية</div>
+      </div>
+    </div>
+    <div onclick="if(!event.target.closest('button,a')){ spawnRipple(event.clientX,event.clientY); next(); }" class="stage-3d-perspective relative z-10 flex-1 flex items-center justify-center px-6 sm:px-14 py-4 overflow-y-auto cursor-pointer">
+      <div id="outLayer" class="hidden absolute inset-0 flex items-center justify-center px-6 sm:px-14 py-4 pointer-events-none"></div>
+      <div id="target" class="w-full max-w-6xl mx-auto text-motion-spring"></div>
+    </div>
+    <div class="relative z-30 w-full px-4 pb-4 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+      <button onclick="toggleAud()" id="audBtn" class="px-4 py-2 rounded-full bg-black/60 text-white border border-white/20 text-xs font-extrabold backdrop-blur-xl">▶ تشغيل الصوت الوطني</button>
+      <div id="thumbs" class="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-black/60 backdrop-blur-xl border border-white/15 overflow-x-auto max-w-full"></div>
+      <div id="cnt" class="px-4 py-1.5 rounded-full bg-black/60 text-amber-400 border border-white/15 text-xs font-black">1 / 6</div>
+    </div>
+  </div>
+  <script>
+    const D = {"currentIndex":0,"theme":"theme-naval-shield","shape":"shape-hex-armor","transition":"auto-distinct","textMotion":"auto-distinct","meta":{"ministry":"المملكة العربية السعودية - وزارة التعليم","school":"الإدارة العامة للتعليم بمنطقة نجران - مدرسة المغيرة بن شعبة الثانوية","author":"إعداد: أ. تركي محمد بالحارث"},"slides":[{"layout":"hero","badge":"اليوم الوطني السعودي 96","title":"نحلم ونحقق.. مسيرة مجد وعطاء","subtitle":"عزّنا بطبعنا ورايتنا خفاقة في عنان السماء","description":"نحتفي بذكرى توحيد المملكة العربية السعودية على يد الملك المؤسس عبدالعزيز بن عبدالرحمن آل سعود -طيّب الله ثراه- مجددين العهد والولاء لقيادتنا الرشيدة.","items":[{"icon":"🇸🇦","label":"توحيد الوطن","value":"1351هـ / 1932م"},{"icon":"🚀","label":"رؤية طموحة","value":"السعودية 2030"},{"icon":"🌟","label":"ريادة عالمية","value":"إنجازات تتوالى"}]},{"layout":"radar","badge":"مؤشرات الأداء","title":"إحصائيات ومنجزات","subtitle":"","description":"أرقام تعكس نجاح المبادرة وتفاعل المجتمع.","items":[{"icon":"📈","label":"نسبة التفاعل","value":"100%"},{"icon":"👥","label":"المستفيدون","value":"+500 طالب"},{"icon":"🏆","label":"التميز","value":"مبادرة نوعية"}]},{"layout":"bento","badge":"ركائز الفخر والاعتزاز","title":"منجزات وطن يصنع المستقبل","subtitle":"رؤية قيادة وهمة شعب لا تعرف المستحيل","description":"قفزات تنموية وحضارية كبرى في التعليم والابتكار والفضاء والطاقة المتجددة.","items":[{"icon":"⚔️","label":"توحيد الكيان","value":"ملحمة تاريخية أرست الأمن والاستقرار والازدهار."},{"icon":"🎓","label":"بناء الإنسان","value":"استثمار نوعي في قدرات شباب وبنات الوطن."},{"icon":"🌍","label":"مشاريع كبرى","value":"نيوم، القدية، البحر الأحمر، والدرعية."},{"icon":"🤝","label":"تلاحم وطني","value":"صف واحد خلف خادم الحرمين الشريفين وسمو ولي عهده."}]},{"layout":"radar","badge":"مؤشرات النهضة السعودية","title":"أرقام تروي قصة الطموح","subtitle":"تحول وطني شامل نحو الريادة العالمية","description":"مؤشرات تعكس حجم الإنجاز الوطني المتسارع في مختلف القطاعات.","items":[{"icon":"🏆","label":"التنافسية العالمية","value":"مراكز متقدمة"},{"icon":"🌱","label":"السعودية الخضراء","value":"10 مليار شجرة"},{"icon":"🛰️","label":"الفضاء والتقنية","value":"رواد فضاء سعوديون"}]},{"layout":"bento","badge":"محاور المبادرة","title":"أهداف ومرتكزات التنفيذ","subtitle":"خطوات عملية لتحقيق الأثر","description":"","items":[{"icon":"🎯","label":"الهدف الأول","value":"تعزيز القيم الوطنية"},{"icon":"🌟","label":"الهدف الثاني","value":"إشراك المجتمع والطلاب"}]},{"layout":"charter","badge":"وثيقة الولاء والانتماء","title":"دام عزك يا وطن الشموخ","subtitle":"نبايعكم على السمع والطاعة في المنشط والمكره","description":"نسأل الله أن يحفظ خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز وسمو ولي عهده الأمين الأمير محمد بن سلمان، وأن يديم على وطننا نعمة الأمن والأمان.","items":[]}]};
+    const DISTINCT_TRANS = ['trans-blast-doors','trans-page-flip','trans-royal-curtains','trans-radar-iris','trans-3d-carousel','trans-origami-fold','trans-diagonal-slash'];
+    const DISTINCT_TEXT = ['text-motion-spring','text-motion-laser','text-motion-cinema','text-motion-wave','text-motion-flip'];
+    const DISTINCT_SHAPES = ['shape-shield-camo','shape-falcon-wing','shape-diriyah-gate','shape-chevron-badge','shape-tactical-bevel','shape-royal-arch','shape-cyber-leaf','shape-hex-armor'];
+    let idx = 0, playing = false, ctx = null, iv = null;
+    function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function renderKineticWords(text){ return String(text||'').trim().split(/\s+/).map((w,i)=>'<span class="kinetic-word" style="--w-delay:'+(0.06+i*0.07).toFixed(2)+'s">'+esc(w)+'</span>').join(' '); }
+    function spawnRipple(x,y){ const r=document.createElement('div'); r.className='click-ripple-ring'; r.style.left=x+'px'; r.style.top=y+'px'; document.body.appendChild(r); setTimeout(()=>r.remove(),680); }
+    const buildHTML = function buildDistinctSlideHTML(slide, shapeClass) {
+      const s = slide || state.slides[0];
+      const items = Array.isArray(s.items) ? s.items : [];
+      const layout = s.layout || 'hero';
+
+      if (layout === 'bento') {
+        return `
+          <div class="space-y-6 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-xs font-black tracking-wide" style="background: var(--camo-2); border-color: var(--accent-primary); color: var(--accent-secondary)">
+              <span>🛡️</span><span>${esc(s.badge)}</span>
+            </div>
+            <div>
+              <h2 class="kinetic-title-plate text-2xl sm:text-4xl md:text-5xl font-black leading-tight text-white">${renderKineticWords(s.title)}</h2>
+            </div>
+            <div>
+              <p class="kinetic-subtitle-ribbon text-sm sm:text-lg font-bold max-w-2xl mx-auto" style="color: var(--accent-secondary)">${esc(s.subtitle)}</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-right pt-2">
+              ${items.map((it, idx) => `
+                <div class="camo-card ${shapeClass} p-5 flex items-start gap-4">
+                  <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 border" style="background: var(--camo-2); border-color: var(--accent-primary)">
+                    ${esc(it.icon || '★')}
+                  </div>
+                  <div class="space-y-1">
+                    <div class="text-xs font-black" style="color: var(--accent-secondary)">0${idx + 1} • ${esc(it.label)}</div>
+                    <p class="text-sm sm:text-base font-bold text-slate-200 leading-relaxed">${esc(it.value)}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (layout === 'radar') {
+        return `
+          <div class="space-y-7 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-xs font-black" style="background: var(--camo-2); border-color: var(--accent-primary); color: var(--accent-secondary)">
+              <span>📡</span><span>${esc(s.badge)}</span>
+            </div>
+            <div>
+              <h2 class="kinetic-title-plate text-2xl sm:text-4xl md:text-5xl font-black text-white">${renderKineticWords(s.title)}</h2>
+            </div>
+            <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto font-bold">${esc(s.description)}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2">
+              ${items.map(it => `
+                <div class="camo-card ${shapeClass} p-6 flex flex-col items-center justify-center text-center space-y-3">
+                  <div class="w-20 h-20 rounded-full border-4 flex items-center justify-center text-3xl shadow-inner" style="border-color: var(--accent-primary); background: var(--camo-2)">
+                    ${esc(it.icon || '📊')}
+                  </div>
+                  <div class="text-lg sm:text-xl font-black" style="color: var(--accent-secondary)">${esc(it.value)}</div>
+                  <div class="text-xs sm:text-sm font-extrabold text-slate-200">${esc(it.label)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (layout === 'timeline') {
+        return `
+          <div class="space-y-6 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-xs font-black" style="background: var(--camo-2); border-color: var(--accent-secondary); color: var(--accent-secondary)">
+              <span>🏛️</span><span>${esc(s.badge)}</span>
+            </div>
+            <div>
+              <h2 class="kinetic-title-plate text-2xl sm:text-4xl md:text-5xl font-black text-white">${renderKineticWords(s.title)}</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-right pt-3">
+              ${items.map((it, idx) => `
+                <div class="camo-card ${shapeClass} p-5 space-y-3 relative">
+                  <div class="inline-block px-3 py-1 rounded-xl text-xs font-black text-slate-950" style="background: var(--accent-secondary)">
+                    ${esc(it.icon || ('مرحلة ' + (idx + 1)))}
+                  </div>
+                  <h3 class="text-lg font-black text-white">${esc(it.label)}</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 font-bold leading-relaxed">${esc(it.value)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (layout === 'anthem' || layout === 'leaders') {
+        return `
+          <div class="space-y-6 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-xs font-black" style="background: var(--camo-2); border-color: var(--accent-primary); color: var(--accent-secondary)">
+              <span>${layout === 'anthem' ? '🎵' : '👑'}</span><span>${esc(s.badge)}</span>
+            </div>
+            <div>
+              <h2 class="kinetic-title-plate text-2xl sm:text-4xl md:text-5xl font-black text-white" style="font-family: 'Amiri', 'Cairo', serif;">${renderKineticWords(s.title)}</h2>
+            </div>
+            <div>
+              <p class="kinetic-subtitle-ribbon text-base sm:text-xl font-black" style="color: var(--accent-secondary)">${esc(s.subtitle)}</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+              ${items.map(it => `
+                <div class="camo-card ${shapeClass} p-5 flex items-center gap-4 text-right">
+                  <div class="w-11 h-11 rounded-2xl flex items-center justify-center font-black text-base shrink-0 text-slate-950" style="background: var(--accent-secondary)">
+                    ${esc(it.icon)}
+                  </div>
+                  <div class="space-y-1">
+                    <div class="text-base sm:text-lg font-black text-white">${esc(it.label)}</div>
+                    <div class="text-xs sm:text-sm font-bold text-slate-300">${esc(it.value)}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (layout === 'charter') {
+        return `
+          <div class="max-w-4xl mx-auto camo-card ${shapeClass} p-7 sm:p-10 text-center space-y-5 border-2" style="border-color: var(--accent-secondary)">
+            <div class="text-4xl">🇸🇦</div>
+            <div class="inline-block px-4 py-1 rounded-full text-xs font-black" style="background: var(--camo-2); color: var(--accent-secondary)">
+              ${esc(s.badge)}
+            </div>
+            <div>
+              <h2 class="kinetic-title-plate text-2xl sm:text-4xl md:text-5xl font-black text-white">${renderKineticWords(s.title)}</h2>
+            </div>
+            <div>
+              <p class="kinetic-subtitle-ribbon text-base sm:text-xl font-extrabold" style="color: var(--accent-secondary)">${esc(s.subtitle)}</p>
+            </div>
+            <p class="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed font-bold">${esc(s.description)}</p>
+            <div class="pt-4 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-extrabold text-slate-300">
+              <div>${esc(state.meta.ministry)}</div>
+              <div style="color: var(--accent-secondary)">${esc(state.meta.school)}</div>
+              <div>${esc(state.meta.author)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // القالب الافتراضي: الواجهة الافتتاحية السينمائية (Hero)
+      return `
+        <div class="text-center space-y-6">
+          <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full border text-xs sm:text-sm font-black shadow-lg" style="background: var(--camo-2); border-color: var(--accent-primary); color: var(--accent-secondary)">
+            <span>🇸🇦</span>
+            <span>${esc(s.badge)}</span>
+          </div>
+
+          <div>
+            <h1 class="kinetic-title-plate text-2xl sm:text-4xl md:text-5xl font-black leading-tight text-white drop-shadow-lg">
+              ${renderKineticWords(s.title)}
+            </h1>
+          </div>
+
+          <div>
+            <p class="kinetic-subtitle-ribbon text-base sm:text-xl font-extrabold" style="color: var(--accent-secondary)">
+              ${esc(s.subtitle)}
+            </p>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-200 max-w-3xl mx-auto leading-relaxed font-bold">
+            ${esc(s.description)}
+          </p>
+
+          ${items.length ? `
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 max-w-4xl mx-auto">
+              ${items.map(it => `
+                <div class="camo-card ${shapeClass} p-4 flex flex-col items-center justify-center gap-1.5">
+                  <span class="text-2xl">${esc(it.icon || '★')}</span>
+                  <span class="text-xs font-bold text-slate-300">${esc(it.label)}</span>
+                  <span class="text-sm sm:text-base font-black" style="color: var(--accent-secondary)">${esc(it.value)}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    };
+    window.state = D;
+    function render(prevHTML=''){
+      const s = D.slides[idx];
+      const t = document.getElementById('target');
+      const outL = document.getElementById('outLayer');
+      const dL = document.getElementById('dL'), dR = document.getElementById('dR');
+      const tr = (D.transition && D.transition !== 'auto-distinct') ? D.transition : DISTINCT_TRANS[idx % DISTINCT_TRANS.length];
+      const tm = (D.textMotion && D.textMotion !== 'auto-distinct') ? D.textMotion : DISTINCT_TEXT[idx % DISTINCT_TEXT.length];
+      const sh = (D.shape && D.shape !== 'auto-distinct') ? D.shape : DISTINCT_SHAPES[idx % DISTINCT_SHAPES.length];
+      t.innerHTML = buildHTML(s, sh);
+      dL.className = 'w-1/2 h-full -translate-x-full flex items-center justify-end pl-4';
+      dR.className = 'w-1/2 h-full translate-x-full flex items-center justify-start pr-4';
+      outL.className = 'hidden absolute inset-0 flex items-center justify-center px-6 sm:px-14 py-4 pointer-events-none';
+      if(tr === 'trans-blast-doors'){ void dL.offsetWidth; dL.classList.add('door-left-active'); dR.classList.add('door-right-active'); t.className='w-full max-w-6xl mx-auto '+tm; }
+      else if(tr === 'trans-royal-curtains'){ void dL.offsetWidth; dL.classList.add('curtain-left-active'); dR.classList.add('curtain-right-active'); t.className='w-full max-w-6xl mx-auto '+tm; }
+      else {
+        if(prevHTML){ outL.innerHTML='<div class="w-full max-w-6xl mx-auto">'+prevHTML+'</div>'; outL.classList.remove('hidden'); outL.classList.add(tr.replace('trans-','anim-out-')); setTimeout(()=>{outL.classList.add('hidden');outL.innerHTML='';},840); }
+        t.className = 'w-full max-w-6xl mx-auto ' + tm;
+        void t.offsetWidth;
+        t.classList.add(tr.replace('trans-','anim-in-'));
+      }
+      document.getElementById('cnt').textContent = (idx+1)+' / '+D.slides.length;
+      document.getElementById('thumbs').innerHTML = D.slides.map((sl,i)=>'<button onclick="go('+i+')" class="px-3 py-1 rounded-xl text-xs font-extrabold '+(i===idx?'bg-emerald-400 text-slate-950':'bg-white/10 text-white')+'">'+(i+1)+'. '+esc(sl.badge||sl.title)+'</button>').join('');
+    }
+    function go(i){ const p = document.getElementById('target').innerHTML; idx = (i + D.slides.length) % D.slides.length; render(p); }
+    function next(){ go(idx+1); }
+    function prev(){ go(idx-1); }
+    document.addEventListener('keydown', e => { if(e.key==='ArrowLeft') next(); if(e.key==='ArrowRight') prev(); });
+    function toggleAud(){
+      const b = document.getElementById('audBtn');
+      if(playing){ playing=false; clearInterval(iv); b.textContent='▶ تشغيل الصوت الوطني'; }
+      else {
+        playing=true; b.textContent='❚❚ إيقاف الصوت';
+        ctx = ctx || new (window.AudioContext||window.webkitAudioContext)();
+        const seq = [392,392,392,440,493.88,523.25,493.88,440,392,329.63,392,523.25]; let st=0;
+        const p = () => { if(!playing) return; const o=ctx.createOscillator(), g=ctx.createGain(); o.frequency.value=seq[st++%seq.length]; g.gain.setValueAtTime(0.06,ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.55); o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+0.58); };
+        p(); iv = setInterval(p, 580);
+      }
+    }
+    window.onload = () => render();
+  </script>
+</body>
+</html>
