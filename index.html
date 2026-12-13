@@ -452,85 +452,85 @@
     }
     .anim-out-origami-fold { animation: origamiOut 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .anim-in-origami-fold { animation: origamiIn 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-
-    /* 4. الانفجار الراداري الدائري */
-    @keyframes radarOut {
-      0% { opacity: 1; transform: scale(1); filter: blur(0); }
-      100% { opacity: 0; transform: scale(1.32); filter: blur(10px); }
-    }
-    @keyframes radarIn {
-      0% { opacity: 0; transform: scale(0.65); filter: blur(8px); }
-      100% { opacity: 1; transform: scale(1); filter: blur(0); }
-    }
-    .anim-out-radar-iris { animation: radarOut 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .anim-in-radar-iris { animation: radarIn 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-
-    /* 5. الانزلاق القطري السريع */
-    @keyframes slashOut {
-      0% { opacity: 1; transform: translate(0, 0) skewX(0deg); }
-      100% { opacity: 0; transform: translate(45%, -25%) skewX(-12deg); }
-    }
-    @keyframes slashIn {
-      0% { opacity: 0; transform: translate(-45%, 25%) skewX(12deg); }
-      100% { opacity: 1; transform: translate(0, 0) skewX(0deg); }
-    }
-    .anim-out-diagonal-slash { animation: slashOut 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .anim-in-diagonal-slash { animation: slashIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-
-    /* موجة ضوئية تفاعلية عند النقر */
-    .click-ripple-ring {
-      position: fixed;
-      width: 24px;
-      height: 24px;
-      margin-left: -12px;
-      margin-top: -12px;
-      border-radius: 9999px;
-      border: 2.5px solid #fbbf24;
-      box-shadow: 0 0 20px rgba(16, 185, 129, 0.75);
-      pointer-events: none;
-      z-index: 9999;
-      animation: clickRippleExpand 0.65s ease-out forwards;
-    }
-    @keyframes clickRippleExpand {
-      0% { transform: scale(0.4); opacity: 1; }
-      100% { transform: scale(5.5); opacity: 0; }
-    }
-
-    #stageContentViewport {
-      cursor: pointer;
-    }
-
-    /* تنسيقات الطباعة A4 */
+    /* تنسيقات الطباعة A4 - كل شريحة كاملة في صفحة واحدة مع تذييل اعتماد واضح */
     @media print {
       * {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+        box-sizing: border-box !important;
       }
-      body { background: #020617 !important; color: #f8fafc !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; }
+      html, body {
+        height: auto !important;
+        min-height: auto !important;
+        width: 100% !important;
+        background: #020617 !important;
+        color: #f8fafc !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+      }
       #studioTopBar, #studioDrawer, #floatingBottomDock, #toastAlert, #presentationTopHud, #mainStageContainer {
         display: none !important;
       }
       #printAllContainer {
         display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
       }
       .print-page-a4 {
-        page-break-after: always;
-        break-after: page;
-        min-height: 278mm;
-        padding: 14mm 14mm 12mm 14mm;
-        border: 3px solid var(--accent-secondary);
-        border-radius: 20px;
-        margin: 6mm auto;
-        width: 196mm;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        position: relative;
-        overflow: hidden;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        width: 198mm !important;
+        height: 274mm !important;
+        max-height: 274mm !important;
+        padding: 9mm 11mm !important;
+        border: 2.5px solid var(--accent-secondary) !important;
+        border-radius: 16px !important;
+        margin: 3mm auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        position: relative !important;
+        overflow: hidden !important;
         animation: none !important;
         box-shadow: none !important;
       }
-      .print-page-a4:last-child { page-break-after: auto; break-after: auto; }
+      .print-page-a4:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+      .print-page-a4 .print-slide-body {
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        overflow: hidden !important;
+        padding: 2mm 0 !important;
+      }
+      .print-page-a4 .kinetic-title-plate {
+        padding: 0.45rem 1.25rem !important;
+        font-size: 1.55rem !important;
+        line-height: 1.35 !important;
+      }
+      .print-page-a4 .kinetic-subtitle-ribbon {
+        padding: 0.25rem 1rem !important;
+        font-size: 0.9rem !important;
+        animation: none !important;
+      }
+      .print-page-a4 .camo-card {
+        padding: 0.75rem 1rem !important;
+        backdrop-filter: none !important;
+      }
+      .print-page-a4 .space-y-3\.5 > * + * {
+        margin-top: 0.5rem !important;
+      }
+      .print-page-a4 .mb-6 {
+        margin-bottom: 0.75rem !important;
+      }
       .print-page-a4 .kinetic-word {
         opacity: 1 !important;
         transform: none !important;
@@ -877,237 +877,220 @@
 
   <script>
     // ==========================================================================
-    // 1. الحالة الافتراضية ومكتبة المبادرات الوطنية الخمس
+    // 1. مكتبة المبادرات الوطنية الخمس الجاهزة والحالة العامة (State & Presets)
     // ==========================================================================
-    const STORAGE_KEY = 'saudi_national_initiatives_studio_v4';
+    const STORAGE_KEY = 'saudi_national_studio_v9';
 
-    const SHAPE_POOL = [
-      'shape-shield-camo', 'shape-falcon-wing', 'shape-diriyah-gate', 'shape-chevron-badge',
-      'shape-tactical-bevel', 'shape-royal-arch', 'shape-cyber-leaf', 'shape-hex-armor'
+    const DISTINCT_SHAPES = [
+      'shape-shield-camo',
+      'shape-falcon-wing',
+      'shape-diriyah-gate',
+      'shape-chevron-badge',
+      'shape-tactical-bevel',
+      'shape-royal-arch',
+      'shape-cyber-leaf',
+      'shape-hex-armor'
     ];
 
-    const TRANSITION_POOL = [
-      { id: 'trans-blast-doors', name: 'بوابات الدرع التمويهي المزدوجة' },
-      { id: 'trans-page-flip', name: 'تقليب صفحات الكتاب ثلاثي الأبعاد' },
-      { id: 'trans-royal-curtains', name: 'الستائر الملكية الفاخرة' },
-      { id: 'trans-radar-iris', name: 'الانفجار الراداري الدائري' },
-      { id: 'trans-3d-carousel', name: 'التأرجح المسرحي ثلاثي الأبعاد' },
-      { id: 'trans-origami-fold', name: 'الطي الهندسي المرن' },
-      { id: 'trans-diagonal-slash', name: 'الانزلاق القطري السريع' }
+    const DISTINCT_TRANSITIONS = [
+      'trans-blast-doors',
+      'trans-page-flip',
+      'trans-royal-curtains',
+      'trans-radar-iris',
+      'trans-3d-carousel',
+      'trans-origami-fold',
+      'trans-diagonal-slash'
     ];
 
-    const TEXT_MOTION_POOL = [
-      'text-motion-spring', 'text-motion-laser', 'text-motion-cinema', 'text-motion-wave', 'text-motion-flip'
+    const TRANSITION_LABELS = {
+      'trans-blast-doors': 'بوابات الدرع التمويهي المزدوجة',
+      'trans-page-flip': 'تقليب صفحات الكتاب ثلاثي الأبعاد',
+      'trans-royal-curtains': 'الستائر الملكية الفاخرة',
+      'trans-radar-iris': 'الانفجار الراداري الدائري',
+      'trans-3d-carousel': 'التأرجح المسرحي ثلاثي الأبعاد',
+      'trans-origami-fold': 'الطي الهندسي المرن',
+      'trans-diagonal-slash': 'الانزلاق القطري السريع'
+    };
+
+    const DISTINCT_TEXT_MOTIONS = [
+      'text-motion-spring',
+      'text-motion-laser',
+      'text-motion-cinema',
+      'text-motion-wave',
+      'text-motion-flip'
     ];
 
     const NATIONAL_PRESETS = {
       nationalDay: {
         theme: 'theme-royal-green',
+        shape: 'auto-distinct',
         slides: [
           {
             layout: 'hero',
             badge: 'اليوم الوطني السعودي ٩٦ • ٢٣ سبتمبر',
-            title: 'نحلم ونحقق.. وطن الطموح والريادة',
-            subtitle: 'مسيرة مجدٍ وعزٍّ وبناء لا يتوقف',
-            description: 'نحتفي بذكرى توحيد المملكة العربية السعودية على يد الملك المؤسس عبدالعزيز بن عبدالرحمن آل سعود -طيب الله ثراه-، مجددين العهد والولاء لقيادتنا الرشيدة.',
+            title: 'نحلم ونحقق.. مسيرة مجد وعطاء',
+            subtitle: 'وطنٌ يعانق السماء بطموح أبنائه ورؤيته الطموحة',
+            description: 'نحتفي بذكرى توحيد المملكة العربية السعودية على يد الملك المؤسس عبدالعزيز بن عبدالرحمن آل سعود -طيّب الله ثراه- ونجدد العهد والولاء لقيادتنا الرشيدة.',
             items: [
-              { icon: '🇸🇦', label: 'راية التوحيد', value: 'شموخ وعزة لا تنكسر' },
-              { icon: '🚀', label: 'رؤية طموحة', value: 'إنجازات عالمية تتجاوز التوقعات' },
-              { icon: '🤝', label: 'تلاحم وطني', value: 'شعبٌ يلتف حول قيادته' }
+              { icon: '🇸🇦', label: 'توحيد الوطن', value: '١٣٥١هـ / ١٩٣٢م', desc: 'ملحمة بطولية جمعت الشتات تحت راية التوحيد.' },
+              { icon: '🚀', label: 'رؤية ٢٠٣٠', value: 'ريادة عالمية', desc: 'مشاريع كبرى تبني مستقبل الأجيال القادمة.' },
+              { icon: '💚', label: 'الولاء والانتماء', value: 'اعتزاز وفخر', desc: 'غرس قيم المواطنة الصالحة في نفوس الطلاب.' }
             ]
           },
           {
             layout: 'bento',
-            badge: 'محاور الفخر والاعتزاز',
-            title: 'ركائز النهضة السعودية الحديثة',
-            subtitle: 'من جذور راسخة إلى مستقبل مزدهر',
-            description: 'تتكامل جهود أبناء وبنات الوطن لصناعة حاضر مشرق ومستقبل مستدام في كافة الميادين.',
+            badge: 'محاور المبادرة الوطنية',
+            title: 'ركائز الفخر والاعتزاز الوطني',
+            subtitle: 'قيم راسخة وإنجازات تتوالى في كل ميدان',
+            description: 'تهدف المبادرة إلى إبراز المنجزات الحضارية والتنموية للمملكة وتعزيز المشاركة المجتمعية والطلابية.',
             items: [
-              { icon: '🏛️', label: 'توحيد الكيان', value: 'ملحمة تاريخية جمعت الشتات تحت راية واحدة وأرست دعائم الأمن والاستقرار.' },
-              { icon: '🎓', label: 'تمكين الإنسان', value: 'استثمار نوعي في التعليم والابتكار والفضاء.' },
-              { icon: '🌍', label: 'ريادة عالمية', value: 'ثقل سياسي واقتصادي وإنساني يخدم العالم.' },
-              { icon: '🌿', label: 'السعودية الخضراء', value: 'مبادرات بيئية رائدة لحماية كوكب الأرض.' }
+              { icon: '🏛️', label: 'التاريخ العريق', value: 'جذور راسخة', desc: 'استحضار بطولات التأسيس والتوحيد عبر الأجيال.' },
+              { icon: '🎓', label: 'تمكين الشباب', value: 'استثمار في الإنسان', desc: 'بناء جيل مبدع ينافس عالمياً في العلوم والتقنية.' },
+              { icon: '🌍', label: 'العطاء الإنساني', value: 'رسالة سلام', desc: 'ريادة المملكة في العمل الإغاثي والتنموي الدولي.' }
             ]
           },
           {
             layout: 'radar',
-            badge: 'مؤشرات الإنجاز الوطني',
-            title: 'أرقام تحكي قصة الطموح',
-            subtitle: 'نحلم ونحقق على أرض الواقع',
-            description: 'قفزات تنموية متسارعة تعكس قوة الاقتصاد السعودي وحيوية المجتمع.',
+            badge: 'مؤشرات الإنجاز والتميز',
+            title: 'أرقام تتحدث عن طموح وطن',
+            subtitle: 'قفزات تنموية غير مسبوقة في شتى القطاعات',
+            description: 'مؤشرات وطنية تعكس حجم التطور والازدهار في التعليم والطاقة المتجددة والتحول الرقمي.',
             items: [
-              { icon: '📈', label: '٩٦ عاماً', value: 'من الأمن والاستقرار والازدهار' },
-              { icon: '🏆', label: '١٠٠٪', value: 'ولاء وانتماء لوطننا الغالي' },
-              { icon: '🌟', label: '٢٠٣٠', value: 'مستهدفات نوعية تتحقق قبل أوانها' }
+              { icon: '⚡', label: 'التحول الرقمي', value: '٩٨٪', desc: 'ريادة عالمية في الخدمات الحكومية الذكية.' },
+              { icon: '🌱', label: 'السعودية الخضراء', value: '١٠ مليار', desc: 'شجرة مستهدفة لتعزيز الاستدامة البيئية.' },
+              { icon: '🏆', label: 'التنافسية العالمية', value: 'المراكز الأولى', desc: 'تقدم متواصل في مؤشرات الابتكار والاقتصاد.' }
             ]
           },
           {
-            layout: 'charter',
-            badge: 'وثيقة الولاء والاعتزاز المدرسي',
-            title: 'دام عزك يا وطن',
-            subtitle: 'كل عام والمملكة العربية السعودية في قمة المجد',
-            description: 'نسأل الله أن يحفظ خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز وسمو ولي عهده الأمين الأمير محمد بن سلمان، وأن يديم على بلادنا نعمة الأمن والأمان.',
+            layout: 'timeline',
+            badge: 'خارطة تنفيذ المبادرة',
+            title: 'مراحل تفعيل المبادرة المدرسية',
+            subtitle: 'برنامج متكامل يجمع بين الإبداع والتفاعل',
+            description: 'خطوات تنفيذ المبادرة داخل البيئة المدرسية بمشاركة المعلمين والطلاب وأولياء الأمور.',
             items: [
-              { icon: '✍️', label: 'رسالة المبادرة', value: 'ترسيخ قيم المواطنة الصالحة والاعتزاز بالهوية السعودية' }
+              { icon: '01', label: 'المرحلة الأولى: الإعداد والتعريف', value: 'الأسبوع الأول', desc: 'إطلاق الهوية البصرية والإذاعة الصباحية الخاصة بالمناسبة.' },
+              { icon: '02', label: 'المرحلة الثانية: المعرض والمسابقات', value: 'الأسبوع الثاني', desc: 'تنظيم معرض فني وثقافي ومشاركات طلابية متنوعة.' },
+              { icon: '03', label: 'المرحلة الثالثة: الحفل الختامي والتكريم', value: 'الأسبوع الثالث', desc: 'تكريم المشاركين وتوثيق المنجزات الوطنية.' }
             ]
           }
         ]
       },
       foundingDay: {
         theme: 'theme-founding-day',
+        shape: 'shape-diriyah-gate',
         slides: [
           {
             layout: 'hero',
-            badge: 'يوم التأسيس • ٢٢ فبراير ١٧٢٧م',
+            badge: 'يوم التأسيس السعودي • ٢٢ فبراير ١٧٢٧م',
             title: 'يوم بدينا.. ثلاثة قرون من العز والمجد',
-            subtitle: 'عمق تاريخي وجذور راسخة منذ عهد الإمام محمد بن سعود',
-            description: 'نستذكر بكل فخر تأسيس الدولة السعودية الأولى عام ١١٣٩هـ (١٧٢٧م) وعاصمتها الدرعية، بداية مسيرة الوحدة والاستقرار والبناء الحضاري.',
+            subtitle: 'عمق تاريخي يمتد لأكثر من ثلاثة قرون منذ تأسيس الدولة السعودية الأولى',
+            description: 'نستذكر بكل فخر تأسيس الدولة السعودية الأولى عام ١١٣٩هـ (١٧٢٧م) على يد الإمام محمد بن سعود -رحمه الله- وعاصمتها الدرعية.',
             items: [
-              { icon: '🏛️', label: 'الدرعية التاريخية', value: 'منطلق الدولة ورمز الأصالة' },
-              { icon: '📜', label: '٣ قرون', value: 'من البطولات والتلاحم الوطني' },
-              { icon: '⚔️', label: 'إرث خالد', value: 'قيم الشجاعة والكرم والوفاء' }
+              { icon: '🏛️', label: 'الدرعية التاريخية', value: '١٧٢٧م / ١١٣٩هـ', desc: 'منطلق الوحدة والأمن والاستقرار في الجزيرة العربية.' },
+              { icon: '⚔️', label: 'الإمام المؤسس', value: 'محمد بن سعود', desc: 'قائد حكيم أرسى دعائم الدولة وبناء المجتمع.' },
+              { icon: '🌴', label: 'الإرث الثقافي', value: 'أصالة وهوية', desc: 'تراث عريق من الكرم والشجاعة والعلم.' }
             ]
           },
           {
             layout: 'timeline',
-            badge: 'محطات التاريخ الخالد',
-            title: 'مسيرة الدولة السعودية عبر العصور',
-            subtitle: 'تاريخ متصل وراية مرفوعة',
-            description: 'تسلسل تاريخي يروي صمود الأجداد وتأسيس كيان عظيم.',
+            badge: 'محطات تاريخية خالدة',
+            title: 'امتداد الدولة السعودية عبر التاريخ',
+            subtitle: 'مسيرة متواصلة من البناء والاستقرار',
+            description: 'تسلسل تاريخي يوثق تلاحم القيادة والشعب عبر الدولة السعودية الأولى والثانية والمملكة العربية السعودية.',
             items: [
-              { icon: '١٧٢٧م', label: 'تأسيس الدولة السعودية الأولى', value: 'على يد الإمام محمد بن سعود في الدرعية.' },
-              { icon: '١٨٢٤م', label: 'تأسيس الدولة السعودية الثانية', value: 'على يد الإمام تركي بن عبدالله وعاصمتها الرياض.' },
-              { icon: '١٩٣٢م', label: 'توحيد المملكة العربية السعودية', value: 'على يد الملك عبدالعزيز بن عبدالرحمن آل سعود.' }
-            ]
-          },
-          {
-            layout: 'charter',
-            badge: 'اعتزاز بالجذور والهوية',
-            title: 'بدينا من الدرعية.. ونواصل المسيرة',
-            subtitle: 'تراث أصيل يتجدد في كل جيل',
-            description: 'تحتفي الأسرة التعليمية بهذه المناسبة الخالدة لتعزيز ارتباط الأجيال بتاريخ وطنهم العريق.',
-            items: [
-              { icon: '🌴', label: 'هوية يوم بدينا', value: 'العلم السعودي، النخلة، الصقر، الخيل العربية، والسوق' }
+              { icon: '١٧٢٧م', label: 'الدولة السعودية الأولى', value: 'الإمام محمد بن سعود', desc: 'تأسيس كيان سياسي موحد ينشر الأمن والرخاء.' },
+              { icon: '١٨٢٤م', label: 'الدولة السعودية الثانية', value: 'الإمام تركي بن عبدالله', desc: 'استعادة الوحدة والبناء وعاصمتها الرياض.' },
+              { icon: '١٩٣٢م', label: 'المملكة العربية السعودية', value: 'الملك عبدالعزيز', desc: 'توحيد البلاد ونهضتها الحديثة المباركة.' }
             ]
           }
         ]
       },
       southernBorder: {
         theme: 'theme-southern-border',
+        shape: 'shape-shield-camo',
         slides: [
           {
             layout: 'hero',
-            badge: 'درع الوطن وحصنه المنيع',
-            title: 'أبطال الحد الجنوبي.. فخر الوطن وتاج العز',
-            subtitle: 'تضحيات خالدة وبطولات تُسطر بمداد من ذهب',
-            description: 'تحية إجلال وإكبار لجنودنا البواسل المرابطين على ثغور الوطن في الحد الجنوبي، الذين يذودون بأرواحهم لحماية المقدسات وأمن البلاد.',
+            badge: 'أبطال الحد الجنوبي • درع الوطن الحصين',
+            title: 'حماة الوطن.. فخرٌ يعتلي القمم',
+            subtitle: 'تحية إجلال واعتزاز لجنودنا البواسل المرابطين على ثغور الوطن',
+            description: 'نقف إكباراً وامتناناً لأبطال قواتنا المسلحة البواسل في الحد الجنوبي الذين يذودون بأرواحهم عن دينهم ومليكهم ووطنهم.',
             items: [
-              { icon: '🛡️', label: 'درع حصين', value: 'يقظة دائمة وشجاعة لا تعرف المستحيل' },
-              { icon: '🤲', label: 'دعاء صادق', value: 'اللهم انصرهم وثبّت أقدامهم' },
-              { icon: '🎖️', label: 'وفاء لا ينسى', value: 'شهداء الواجب في ذاكرة الوطن' }
+              { icon: '🛡️', label: 'بسالة وشجاعة', value: 'درع منيع', desc: 'تضحيات خالدة سطّرت أروع ملاحم البطولة والفداء.' },
+              { icon: '🤲', label: 'دعاء ووفاء', value: 'قلوبنا معكم', desc: 'نسأل الله أن ينصرهم ويثبت أقدامهم ويرحم شهداءهم.' },
+              { icon: '🇸🇦', label: 'تلاحم وطني', value: 'صف واحد', desc: 'المجتمع والمدرسة يقفون صفاً واحداً خلف أبطالنا.' }
             ]
           },
           {
             layout: 'bento',
-            badge: 'رسائل الفخر والوفاء',
-            title: 'معكم بقلوبنا ودعائنا يا حماة الوطن',
-            subtitle: 'أمن الوطن خط أحمر يصونه الأبطال',
-            description: 'يقف أبناء الوطن صفاً واحداً خلف قواتنا المسلحة الباسلة تقديراً لتضحياتهم الجليلة.',
+            badge: 'رسائل الوفاء لأبطالنا',
+            title: 'مبادرات مدرسية لدعم أبطال الحد الجنوبي',
+            subtitle: 'تعزيز روح التضامن والاعتزاز بتضحيات المرابطين',
+            description: 'فعاليات تربوية لتعريف الطلاب ببطولات رجال الأمن والقوات المسلحة ورعاية أبناء الشهداء والمرابطين.',
             items: [
-              { icon: '⚔️', label: 'بسالة وشجاعة', value: 'رجال صدقوا ما عاهدوا الله عليه في ميادين الشرف والبطولة.' },
-              { icon: '🕌', label: 'حماية المقدسات', value: 'شرف الدفاع عن بلاد الحرمين الشريفين.' },
-              { icon: '👨‍👩‍👧‍👦', label: 'رعاية أسر الشهداء', value: 'اهتمام قيادي ومجتمعي مستمر بأبناء الأبطال.' },
-              { icon: '🇸🇦', label: 'راية خفاقة', value: 'تبقى حدود الوطن آمنة شامخة بعزيمة أبطاله.' }
-            ]
-          },
-          {
-            layout: 'charter',
-            badge: 'مبادرة الوفاء لأبطال الحد الجنوبي',
-            title: 'حماكم الله يا أبطال الوطن',
-            subtitle: 'عزّنا في قواتنا.. وفخرنا في تضحياتهم',
-            description: 'نسأل الله تعالى أن ينصر جنودنا المرابطين، ويشفي جرحاهم، ويتغمد شهداءهم بواسع رحمته.',
-            items: [
-              { icon: '🎗️', label: 'ميثاق الوفاء', value: 'تخليد بطولات رجال الأمن والقوات المسلحة في نفوس الطلاب' }
+              { icon: '✉️', label: 'رسائل الفخر', value: 'من طلابنا للأبطال', desc: 'كتابة رسائل شكر ودعاء موجهة للجنود المرابطين.' },
+              { icon: '🎖️', label: 'تكريم أبناء الأبطال', value: 'رعاية واهتمام', desc: 'الاحتفاء بأبناء المرابطين والشهداء داخل المدرسة.' },
+              { icon: '🖼️', label: 'جدارية البطولة', value: 'توثيق الملاحم', desc: 'عرض صور ولوحات تجسد بطولات قواتنا المسلحة.' }
             ]
           }
         ]
       },
       nationalAnthem: {
         theme: 'theme-tactical-falcons',
+        shape: 'shape-chevron-badge',
         slides: [
           {
             layout: 'hero',
-            badge: 'رمز السيادة والانتماء الوطني',
-            title: 'النشيد الوطني السعودي',
-            subtitle: 'سارعي للمجد والعلياء.. مجّدي لخالق السماء',
-            description: 'كلمات الشاعر إبراهيم خفاجي وألحان الموسيقار طارق عبدالحكيم -رحمهما الله-، يعزف في المحافل الوطنية والدولية رمزاً لشموخ المملكة.',
+            badge: 'النشيد الوطني السعودي • رمز العزة والسيادة',
+            title: 'سارعي للمجد والعلياء',
+            subtitle: 'كلمات الشاعر إبراهيم خفاجي • ألحان الموسيقار طارق عبدالحكيم',
+            description: 'النشيد الوطني السعودي رمز الهوية والانتماء، نردده بكل فخر واعتزاز في طابورنا الصباحي ومناسباتنا الوطنية.',
             items: [
-              { icon: '🇸🇦', label: 'كلمات خالدة', value: 'تغرس الفخر والولاء في كل قلب' },
-              { icon: '🎺', label: 'سلام ملكي', value: 'يُؤدى باعتزاز وانضباط في الطابور الصباحي' },
-              { icon: '👑', label: 'دعاء للمليك', value: 'عاش المليك للعلم والوطن' }
+              { icon: '🎵', label: 'المقطع الأول', value: 'سَارِعِي لِلْمَجْدِ وَالْعَلْيَاء', desc: 'مَجِّدِي لِخَالِقِ السَّمَاء.. وَارْفَعِي الخَفَّاقَ أَخْضَر.' },
+              { icon: '✨', label: 'المقطع الثاني', value: 'يَحْمِلُ النُّورَ الْمُسَطَّر', desc: 'رَدِّدِي اللهُ أكْبَر.. يَا مَوْطِنِي.' },
+              { icon: '👑', label: 'المقطع الثالث', value: 'مَوْطِنِي عِشْتَ فَخْرَ الْمُسْلِمِين', desc: 'عَاشَ الْمَلِكْ: لِلْعَلَمْ وَالْوَطَنْ.' }
             ]
           },
           {
-            layout: 'anthem',
-            badge: 'النص الكامل للنشيد الوطني',
-            title: 'سَارِعِي لِلْمَجْدِ وَالْعَلْيَاء',
-            subtitle: 'نرددها بكل فخر واعتزاز',
-            description: 'أبيات النشيد الوطني السعودي كاملة:',
+            layout: 'bento',
+            badge: 'آداب وسلوكيات النشيد الوطني',
+            title: 'الاعتزاز بالنشيد الوطني والعلم السعودي',
+            subtitle: 'قيم تربوية نغرسها في نفوس أبنائنا الطلاب',
+            description: 'الالتزام بالوقوف باعتدال واحترام وترديد النشيد الوطني بصوت واحد يعكس روح الانضباط والانتماء للوطن.',
             items: [
-              { icon: '١', label: 'سَارِعِي لِلْمَجْدِ وَالْعَلْيَاء', value: 'مَجِّدِي لِخَالِقِ السَّمَاء' },
-              { icon: '٢', label: 'وَارْفَعِي الخَفَّاقَ أَخْضَر', value: 'يَحْمِلُ النُّورَ الْمُسَطَّر' },
-              { icon: '٣', label: 'رَدِّدِي اللهُ أَكْبَر', value: 'يَا مَوْطِنِي' },
-              { icon: '٤', label: 'مَوْطِنِي قَدْ عِشْتَ فَخْرَ الْمُسْلِمِين', value: 'عَاشَ الْمَلِيكُ لِلْعَلَمِ وَالْوَطَن' }
-            ]
-          },
-          {
-            layout: 'charter',
-            badge: 'آداب الاستماع وترديد النشيد الوطني',
-            title: 'اعتزاز بالهوية وانضباط وطني',
-            subtitle: 'الوقوف باحترام وترديد الكلمات بصوت واحد',
-            description: 'يعكس الالتزام بآداب النشيد الوطني مدى وعي الطلاب وحبهم العميق لوطنهم وقيادتهم.',
-            items: [
-              { icon: '🫡', label: 'سلوك حضاري', value: 'الوقوف باعتدال والإنصات وترديد النشيد بحماس واعتزاز' }
+              { icon: '🧍', label: 'الوقوف باحترام', value: 'انضباط واعتزاز', desc: 'الوقوف باستقامة وهدوء أثناء عزف وترديد النشيد.' },
+              { icon: '🗣️', label: 'الترديد الجماعي', value: 'صوت واحد للوطن', desc: 'نطق الكلمات بوضوح وحماس يعبر عن حب المملكة.' },
+              { icon: '🇸🇦', label: 'احترام العلم', value: 'راية التوحيد', desc: 'المحافظة على العلم السعودي وعدم ملامسته للأرض.' }
             ]
           }
         ]
       },
       ourLeaders: {
         theme: 'theme-royal-guard',
+        shape: 'shape-royal-arch',
         slides: [
           {
             layout: 'hero',
-            badge: 'قادة المسيرة والبناء والعطاء',
-            title: 'حكام المملكة العربية السعودية',
-            subtitle: 'ملوكٌ سطّروا التاريخ وقادوا الوطن نحو القمم',
-            description: 'منذ تأسيس المملكة على يد الملك عبدالعزيز -رحمه الله- وحتى عهدنا الزاهر بقيادة خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز وسمو ولي عهده الأمين.',
+            badge: 'قادة المسيرة والبناء • ملوك المملكة العربية السعودية',
+            title: 'حكامنا.. مسيرة عطاء ونهضة شاملة',
+            subtitle: 'من عهد الملك المؤسس عبدالعزيز إلى العهد الزاهر لخادم الحرمين الشريفين وسمو ولي عهده',
+            description: 'نستذكر بفخر واعتزاز سيرة ملوك المملكة العربية السعودية الذين قادوا مسيرة التوحيد والتنمية وخدمة الحرمين الشريفين.',
             items: [
-              { icon: '👑', label: 'قيادة حكيمة', value: 'رؤية ثاقبة وحرص دائم على رفعة المواطن' },
-              { icon: '🕌', label: 'خدمة الحرمين', value: 'أعظم شرف وأسمى رسالة' },
-              { icon: '🌟', label: 'نهضة شاملة', value: 'تنمية مستدامة في كل شبر من الوطن' }
+              { icon: '👑', label: 'خادم الحرمين الشريفين', value: 'الملك سلمان بن عبدالعزيز', desc: 'قائد الحزم والعزم وراعي النهضة الشاملة حفظه الله.' },
+              { icon: '🌟', label: 'سمو ولي العهد', value: 'الأمير محمد بن سلمان', desc: 'مهندس رؤية ٢٠٣٠ وقائد التحول والتطوير حفظه الله.' },
+              { icon: '⚔️', label: 'الملك المؤسس', value: 'الملك عبدالعزيز آل سعود', desc: 'مؤسس المملكة وموحد أرجائها طيّب الله ثراه.' }
             ]
           },
           {
-            layout: 'timeline',
-            badge: 'سجل الملوك العظام',
-            title: 'ملوك المملكة العربية السعودية',
-            subtitle: 'مسيرة عطاء متواصلة جيلاً بعد جيل',
-            description: 'قادة حملوا الأمانة وأكملوا مسيرة البناء والتطوير:',
+            layout: 'bento',
+            badge: 'ملوك المملكة العربية السعودية',
+            title: 'ملوك سطّروا التاريخ بالبناء والعطاء',
+            subtitle: 'تتابع القيادة الحكيمة على نهج التوحيد والازدهار',
+            description: 'تواصلت مسيرة الخير والنماء في عهد أبناء الملك المؤسس البررة رحمهم الله جميعاً.',
             items: [
-              { icon: '👑', label: 'الملك عبدالعزيز بن عبدالرحمن', value: 'المؤسس وموحّد المملكة العربية السعودية (١٣٥١هـ - ١٣٧٣هـ).' },
-              { icon: '👑', label: 'الملك سعود • الملك فيصل • الملك خالد', value: 'تطوير مؤسسات الدولة، نهضة التعليم، والتضامن الإسلامي.' },
-              { icon: '👑', label: 'الملك فهد • الملك عبدالله -رحمهم الله-', value: 'توسعة الحرمين الشريفين الكبرى والنهضة الاقتصادية والعلمية.' },
-              { icon: '🇸🇦', label: 'الملك سلمان وولي عهده الأمير محمد بن سلمان', value: 'عهد الحزم والعزم ورؤية السعودية ٢٠٣٠ الطموحة.' }
-            ]
-          },
-          {
-            layout: 'charter',
-            badge: 'بيعة وولاء وطاعة',
-            title: 'حفظ الله قيادتنا الرشيدة',
-            subtitle: 'سمعاً وطاعة في المنشط والمكره',
-            description: 'نجدد البيعة والولاء لخادم الحرمين الشريفين الملك سلمان بن عبدالعزيز وسمو ولي عهده الأمين الأمير محمد بن سلمان -حفظهما الله-.',
-            items: [
-              { icon: '💚', label: 'تلاحم القيادة والشعب', value: 'أساس قوة المملكة واستقرارها وازدهارها' }
+              { icon: '🏛️', label: 'الملك سعود والملك فيصل', value: 'تأسيس المؤسسات والتضامن', desc: 'ترسيخ التعليم والنهضة التنموية والتضامن الإسلامي.' },
+              { icon: '🕌', label: 'الملك خالد والملك فهد', value: 'توسعة الحرمين والازدهار', desc: 'نهضة عمرانية واقتصادية كبرى وخدمة الحرمين.' },
+              { icon: '🎓', label: 'الملك عبدالله بن عبدالعزيز', value: 'الابتعاث والتطوير', desc: 'إطلاق برامج الابتعاث والمدن الاقتصادية والمعرفية.' }
             ]
           }
         ]
@@ -1115,33 +1098,34 @@
     };
 
     let state = {
-      currentIndex: 0,
       theme: 'theme-royal-green',
       shape: 'auto-distinct',
       transition: 'auto-distinct',
       textMotion: 'auto-distinct',
-      isPresenting: false,
-      autoPlayTimer: null,
+      currentIndex: 0,
       slides: JSON.parse(JSON.stringify(NATIONAL_PRESETS.nationalDay.slides)),
       meta: {
         ministry: 'المملكة العربية السعودية - وزارة التعليم',
         school: 'الإدارة العامة للتعليم بمنطقة نجران',
         author: 'إعداد وتنفيذ: فريق المبادرات الوطنية',
-        principal: 'مدير المدرسة: أ. .........................'
+        principal: 'مدير المدرسة: أ. ........................'
       }
     };
 
+    let autoSlideTimer = null;
+    let isAudioPlaying = false;
+    let audioCtx = null;
+    let anthemLoopTimer = null;
+
     // ==========================================================================
-    // 2. دوال المساعدة والتخزين والتنبيهات
+    // 2. دوال المساعدة والتخزين والإشعارات
     // ==========================================================================
     function esc(str) {
-      if (str === undefined || str === null) return '';
-      return String(str)
+      return String(str || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/"/g, '&quot;');
     }
 
     function notify(msg) {
@@ -1154,401 +1138,346 @@
       el._t = setTimeout(() => {
         el.classList.remove('opacity-100');
         el.classList.add('opacity-0');
-      }, 2200);
+      }, 2400);
     }
 
     function saveState() {
       try {
-        const toSave = {
-          currentIndex: state.currentIndex,
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
           theme: state.theme,
           shape: state.shape,
           transition: state.transition,
           textMotion: state.textMotion,
           slides: state.slides,
           meta: state.meta
-        };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+        }));
       } catch (e) {}
     }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.slides) && parsed.slides.length > 0) {
-            state.currentIndex = Math.min(parsed.currentIndex || 0, parsed.slides.length - 1);
-            state.theme = parsed.theme || state.theme;
-            state.shape = parsed.shape || state.shape;
-            state.transition = parsed.transition || state.transition;
-            state.textMotion = parsed.textMotion || state.textMotion;
-            state.slides = parsed.slides;
-            state.meta = Object.assign(state.meta, parsed.meta || {});
-          }
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.slides) && parsed.slides.length > 0) {
+          state.theme = parsed.theme || state.theme;
+          state.shape = parsed.shape || state.shape;
+          state.transition = parsed.transition || state.transition;
+          state.textMotion = parsed.textMotion || state.textMotion;
+          state.slides = parsed.slides;
+          state.meta = Object.assign(state.meta, parsed.meta || {});
         }
       } catch (e) {}
     }
 
-    // ==========================================================================
-    // 3. بناء الشرائح وتنسيق النصوص الحركية
-    // ==========================================================================
-    function renderKineticWords(text) {
-      const words = String(text || '').trim().split(/\s+/);
-      return words.map((w, idx) => `<span class="kinetic-word" style="--w-delay:${(idx * 0.07).toFixed(2)}s">${esc(w)}</span>`).join(' ');
+    function resolveShapeForIndex(idx) {
+      if (state.shape && state.shape !== 'auto-distinct') return state.shape;
+      return DISTINCT_SHAPES[idx % DISTINCT_SHAPES.length];
     }
 
-    function resolveShapeForIndex(idx) {
-      if (state.shape !== 'auto-distinct') return state.shape;
-      return SHAPE_POOL[idx % SHAPE_POOL.length];
+    function resolveTransitionForIndex(idx) {
+      if (state.transition && state.transition !== 'auto-distinct') return state.transition;
+      return DISTINCT_TRANSITIONS[idx % DISTINCT_TRANSITIONS.length];
     }
 
     function resolveTextMotionForIndex(idx) {
-      if (state.textMotion !== 'auto-distinct') return state.textMotion;
-      return TEXT_MOTION_POOL[idx % TEXT_MOTION_POOL.length];
+      if (state.textMotion && state.textMotion !== 'auto-distinct') return state.textMotion;
+      return DISTINCT_TEXT_MOTIONS[idx % DISTINCT_TEXT_MOTIONS.length];
     }
 
-    function buildDistinctSlideHTML(slide, shapeClass) {
-      const items = slide.items || [];
-      const headerHTML = `
-        <div class="text-center mb-6 space-y-3">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/55 border text-xs font-black tracking-wide shadow-lg" style="border-color: var(--accent-primary); color: var(--accent-secondary)">
-            <span>✨</span>
-            <span>${esc(slide.badge)}</span>
+    function renderKineticWords(text) {
+      const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+      return words.map((w, i) => `<span class="kinetic-word" style="--w-delay: ${(i * 0.07).toFixed(2)}s">${esc(w)}</span>`).join(' ');
+    }
+
+    // ==========================================================================
+    // 3. بناء محتوى الشريحة بحسب تخطيطها (Hero / Bento / Radar / Timeline / Blank)
+    // ==========================================================================
+    function buildDistinctSlideHTML(sl, shapeClass) {
+      const items = Array.isArray(sl.items) ? sl.items : [];
+      const itemsHTML = items.map((it, idx) => {
+        if (sl.layout === 'timeline') {
+          return `
+            <div class="camo-card ${shapeClass} p-4 sm:p-5 flex items-center gap-4 text-right">
+              <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-black text-base shrink-0 border-2" style="background: var(--camo-2); border-color: var(--accent-secondary); color: var(--accent-secondary)">
+                ${esc(it.icon || (idx + 1))}
+              </div>
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <h4 class="text-base sm:text-lg font-black text-white">${esc(it.label)}</h4>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-black/50 border" style="border-color: var(--accent-primary); color: var(--accent-primary)">${esc(it.value)}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${esc(it.desc)}</p>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="camo-card ${shapeClass} p-5 text-right flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-2xl sm:text-3xl">${esc(it.icon || '🇸🇦')}</span>
+                <span class="px-2.5 py-1 rounded-xl text-xs font-black bg-black/55 border" style="border-color: var(--accent-secondary); color: var(--accent-secondary)">
+                  ${esc(it.value)}
+                </span>
+              </div>
+              <h4 class="text-base sm:text-lg font-black text-white mb-1.5">${esc(it.label)}</h4>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${esc(it.desc)}</p>
+            </div>
           </div>
+        `;
+      }).join('');
+
+      const gridLayoutClass = sl.layout === 'timeline'
+        ? 'grid grid-cols-1 gap-3.5 max-w-4xl mx-auto'
+        : `grid grid-cols-1 ${items.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'} gap-4`;
+
+      return `
+        <div class="w-full text-center space-y-5">
+          ${sl.badge ? `
+            <div>
+              <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-black bg-black/60 border backdrop-blur-md" style="border-color: var(--accent-primary); color: var(--accent-primary)">
+                <span>🇸🇦</span>
+                <span>${esc(sl.badge)}</span>
+              </span>
+            </div>
+          ` : ''}
+
           <div>
-            <h2 class="kinetic-title-plate text-2xl sm:text-4xl md:text-5xl font-black text-white leading-tight">
-              ${renderKineticWords(slide.title)}
+            <h2 class="kinetic-title-plate text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
+              ${renderKineticWords(sl.title || 'عنوان المبادرة الوطنية')}
             </h2>
           </div>
-          ${slide.subtitle ? `<div><p class="kinetic-subtitle-ribbon text-sm sm:text-lg font-extrabold" style="color: var(--accent-secondary)">${esc(slide.subtitle)}</p></div>` : ''}
-          ${slide.description ? `<p class="max-w-3xl mx-auto text-xs sm:text-base text-slate-200 leading-relaxed font-medium bg-black/35 px-5 py-2.5 rounded-2xl border border-white/10 backdrop-blur-md">${esc(slide.description)}</p>` : ''}
-        </div>
-      `;
 
-      if (slide.layout === 'timeline') {
-        return `
-          ${headerHTML}
-          <div class="max-w-4xl mx-auto space-y-3.5">
-            ${items.map((it, i) => `
-              <div class="camo-card ${shapeClass} p-4 sm:p-5 flex items-center gap-4 ${i % 2 === 1 ? 'sm:mr-8' : 'sm:ml-8'}">
-                <div class="w-14 h-14 shrink-0 rounded-2xl flex items-center justify-center text-lg font-black shadow-lg" style="background: var(--camo-2); border: 1.5px solid var(--accent-secondary); color: var(--accent-secondary)">
-                  ${esc(it.icon)}
-                </div>
-                <div class="flex-1 text-right">
-                  <h3 class="text-base sm:text-lg font-black text-white mb-1">${esc(it.label)}</h3>
-                  <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${esc(it.value)}</p>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        `;
-      }
-
-      if (slide.layout === 'anthem') {
-        return `
-          ${headerHTML}
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto">
-            ${items.map(it => `
-              <div class="camo-card ${shapeClass} p-5 text-center space-y-2">
-                <span class="inline-block px-3 py-0.5 rounded-full text-xs font-black" style="background: var(--camo-2); color: var(--accent-secondary)">المقطع ${esc(it.icon)}</span>
-                <div class="text-lg sm:text-2xl font-black text-white" style="font-family: 'Amiri', 'Cairo', serif">${esc(it.label)}</div>
-                <div class="text-base sm:text-xl font-bold" style="font-family: 'Amiri', 'Cairo', serif; color: var(--accent-secondary)">${esc(it.value)}</div>
-              </div>
-            `).join('')}
-          </div>
-        `;
-      }
-
-      if (slide.layout === 'radar') {
-        return `
-          ${headerHTML}
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-5xl mx-auto">
-            ${items.map(it => `
-              <div class="camo-card ${shapeClass} p-6 text-center flex flex-col items-center justify-center space-y-2.5">
-                <div class="w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-inner" style="background: var(--camo-1); border: 2px solid var(--accent-primary)">
-                  ${esc(it.icon)}
-                </div>
-                <div class="text-2xl sm:text-3xl font-black" style="color: var(--accent-secondary)">${esc(it.label)}</div>
-                <p class="text-xs sm:text-sm font-bold text-slate-200">${esc(it.value)}</p>
-              </div>
-            `).join('')}
-          </div>
-        `;
-      }
-
-      if (slide.layout === 'charter') {
-        return `
-          ${headerHTML}
-          <div class="max-w-3xl mx-auto">
-            <div class="camo-card ${shapeClass} p-6 sm:p-8 text-center space-y-5 border-2" style="border-color: var(--accent-secondary)">
-              ${items.map(it => `
-                <div class="space-y-1">
-                  <div class="text-3xl">${esc(it.icon)}</div>
-                  <div class="text-sm font-black" style="color: var(--accent-secondary)">${esc(it.label)}</div>
-                  <div class="text-base sm:text-lg font-extrabold text-white">${esc(it.value)}</div>
-                </div>
-              `).join('')}
-              <div class="pt-4 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-bold text-slate-200">
-                <div class="p-2.5 rounded-xl bg-black/40 border border-white/10">${esc(state.meta.ministry)}</div>
-                <div class="p-2.5 rounded-xl bg-black/40 border border-white/10">${esc(state.meta.school)}</div>
-                <div class="p-2.5 rounded-xl bg-black/40 border border-white/10">${esc(state.meta.author)}</div>
-                <div class="p-2.5 rounded-xl bg-black/40 border border-white/10">${esc(state.meta.principal || '')}</div>
-              </div>
+          ${sl.subtitle ? `
+            <div>
+              <p class="kinetic-subtitle-ribbon text-xs sm:text-base font-extrabold" style="color: var(--accent-secondary)">
+                ${esc(sl.subtitle)}
+              </p>
             </div>
-          </div>
-        `;
-      }
+          ` : ''}
 
-      // التخطيط الافتراضي (hero / bento)
-      const cols = items.length >= 4 ? 'md:grid-cols-2' : 'md:grid-cols-3';
-      return `
-        ${headerHTML}
-        <div class="grid grid-cols-1 ${cols} gap-4 max-w-5xl mx-auto">
-          ${items.map(it => `
-            <div class="camo-card ${shapeClass} p-5 flex items-start gap-3.5 text-right">
-              <div class="w-12 h-12 shrink-0 rounded-2xl flex items-center justify-center text-2xl shadow-md" style="background: var(--camo-2); border: 1px solid var(--accent-primary)">
-                ${esc(it.icon)}
-              </div>
-              <div class="space-y-1">
-                <h3 class="text-base sm:text-lg font-black text-white">${esc(it.label)}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${esc(it.value)}</p>
-              </div>
-            </div>
-          `).join('')}
+          ${sl.description ? `
+            <p class="max-w-3xl mx-auto text-xs sm:text-base text-slate-200 leading-relaxed bg-black/35 px-5 py-3 rounded-2xl border border-white/10 backdrop-blur-sm">
+              ${esc(sl.description)}
+            </p>
+          ` : ''}
+
+          ${items.length ? `<div class="${gridLayoutClass} pt-2">${itemsHTML}</div>` : ''}
         </div>
       `;
     }
 
     // ==========================================================================
-    // 4. تحديث الواجهة واللوحة الجانبية
+    // 4. عرض الشريحة وتحديث لوحة التحكم والمصغرات
     // ==========================================================================
-    function renderSlide(transitionInfo = null) {
+    function renderSlide() {
+      if (!state.slides.length) {
+        state.slides = [{
+          layout: 'blank',
+          badge: 'مبادرة وطنية جديدة',
+          title: 'اكتب عنوان مبادرتك هنا',
+          subtitle: 'شعار المبادرة اللفظي',
+          description: 'اكتب وصف المبادرة وأهدافها بكل سهولة.',
+          items: []
+        }];
+      }
+      if (state.currentIndex >= state.slides.length) state.currentIndex = state.slides.length - 1;
+      if (state.currentIndex < 0) state.currentIndex = 0;
+
       const stage = document.getElementById('mainStageContainer');
-      const target = document.getElementById('slideCanvasTarget');
-      const outgoing = document.getElementById('outgoingSlideLayer');
-      if (!stage || !target) return;
+      if (stage) {
+        stage.className = `flex-1 flex flex-col justify-between relative overflow-hidden ${state.theme}`;
+      }
 
-      stage.className = `flex-1 flex flex-col justify-between relative overflow-hidden ${state.theme}`;
-
-      const slide = state.slides[state.currentIndex] || state.slides[0];
+      const sl = state.slides[state.currentIndex];
       const shapeClass = resolveShapeForIndex(state.currentIndex);
       const textMotionClass = resolveTextMotionForIndex(state.currentIndex);
-      const newHTML = buildDistinctSlideHTML(slide, shapeClass);
 
-      if (transitionInfo && outgoing && target.innerHTML.trim() !== '') {
-        outgoing.innerHTML = `<div class="w-full max-w-6xl mx-auto">${target.innerHTML}</div>`;
-        outgoing.className = `absolute inset-0 flex items-center justify-center px-6 sm:px-14 py-4 pointer-events-none ${transitionInfo.outClass}`;
-        outgoing.classList.remove('hidden');
-
-        target.innerHTML = newHTML;
-        target.className = `relative w-full max-w-6xl mx-auto ${textMotionClass} ${transitionInfo.inClass}`;
-
-        clearTimeout(target._transTimer);
-        target._transTimer = setTimeout(() => {
-          outgoing.classList.add('hidden');
-          outgoing.innerHTML = '';
-          target.className = `relative w-full max-w-6xl mx-auto ${textMotionClass}`;
-        }, 880);
-      } else {
-        target.innerHTML = newHTML;
+      const target = document.getElementById('slideCanvasTarget');
+      if (target) {
         target.className = `relative w-full max-w-6xl mx-auto ${textMotionClass}`;
+        target.innerHTML = buildDistinctSlideHTML(sl, shapeClass);
       }
 
-      updateDockAndSidebar();
-      saveState();
-    }
-
-    function updateDockAndSidebar() {
-      const slide = state.slides[state.currentIndex] || state.slides[0];
-      const countBadge = document.getElementById('slideCountBadge');
-      const dockCounter = document.getElementById('dockCounter');
+      // تحديث شريط المصغرات والعداد
       const dockThumbs = document.getElementById('dockThumbnails');
-
-      if (countBadge) countBadge.textContent = `${state.slides.length} صفحات`;
-      if (dockCounter) dockCounter.textContent = `${state.currentIndex + 1} / ${state.slides.length}`;
-
       if (dockThumbs) {
         dockThumbs.innerHTML = state.slides.map((s, idx) => {
           const active = idx === state.currentIndex;
           return `
-            <button onclick="goToSlide(${idx})" class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold whitespace-nowrap transition ${active ? 'bg-emerald-500 text-slate-950 shadow-md' : 'bg-white/10 hover:bg-white/20 text-slate-200'}">
-              ${idx + 1}. ${esc(s.title).slice(0, 14)}${s.title.length > 14 ? '..' : ''}
+            <button onclick="event.stopPropagation(); goToSlide(${idx})" class="px-2.5 py-1 rounded-xl text-[11px] font-black whitespace-nowrap transition ${active ? 'bg-emerald-500 text-slate-950 shadow-md' : 'bg-white/10 text-slate-300 hover:bg-white/20'}">
+              ${idx + 1}. ${esc((s.title || 'صفحة').slice(0, 14))}
             </button>
           `;
         }).join('');
       }
 
-      const inpBadge = document.getElementById('inpBadge');
-      const inpTitle = document.getElementById('inpTitle');
-      const inpSubtitle = document.getElementById('inpSubtitle');
-      const inpDesc = document.getElementById('inpDesc');
-      const layoutLabel = document.getElementById('currentSlideLayoutLabel');
+      const counter = document.getElementById('dockCounter');
+      if (counter) counter.textContent = `${state.currentIndex + 1} / ${state.slides.length}`;
 
-      if (inpBadge) inpBadge.value = slide.badge || '';
-      if (inpTitle) inpTitle.value = slide.title || '';
-      if (inpSubtitle) inpSubtitle.value = slide.subtitle || '';
-      if (inpDesc) inpDesc.value = slide.description || '';
-      if (layoutLabel) layoutLabel.textContent = slide.layout || 'hero';
+      const badgeCount = document.getElementById('slideCountBadge');
+      if (badgeCount) badgeCount.textContent = `${state.slides.length} صفحات`;
+
+      syncEditorInputs();
+      saveState();
+    }
+
+    function syncEditorInputs() {
+      const sl = state.slides[state.currentIndex];
+      if (!sl) return;
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+      setVal('inpBadge', sl.badge);
+      setVal('inpTitle', sl.title);
+      setVal('inpSubtitle', sl.subtitle);
+      setVal('inpDesc', sl.description);
+      setVal('inpMinistry', state.meta.ministry);
+      setVal('inpSchool', state.meta.school);
+      setVal('inpAuthor', state.meta.author);
+      setVal('inpPrincipal', state.meta.principal);
+
+      const selTrans = document.getElementById('selTransition');
+      if (selTrans) selTrans.value = state.transition;
+      const selText = document.getElementById('selTextMotion');
+      if (selText) selText.value = state.textMotion;
+
+      const layoutNames = { hero: 'واجهة رئيسية', bento: 'محاور وأهداف', radar: 'مؤشرات وإحصاء', timeline: 'مسار زمني', blank: 'صفحة مخصصة' };
+      const lbl = document.getElementById('currentSlideLayoutLabel');
+      if (lbl) lbl.textContent = layoutNames[sl.layout] || 'شريحة';
 
       const itemsBox = document.getElementById('slideItemsEditor');
       if (itemsBox) {
-        itemsBox.innerHTML = (slide.items || []).map((it, i) => `
-          <div class="p-2.5 rounded-xl bg-slate-950/90 border border-white/10 space-y-1.5">
-            <div class="flex gap-1.5 items-center">
-              <input value="${esc(it.icon)}" oninput="updateSlideItem(${i}, 'icon', this.value)" placeholder="🇸🇦" title="أيقونة أو رقم" class="w-12 px-2 py-1 rounded-lg bg-slate-900 border border-white/10 text-center text-white font-bold placeholder:text-slate-600" />
-              <input value="${esc(it.label)}" oninput="updateSlideItem(${i}, 'label', this.value)" placeholder="مثال: عنوان البطاقة ${i + 1}" class="flex-1 px-2 py-1 rounded-lg bg-slate-900 border border-white/10 text-white font-bold placeholder:text-slate-600" />
-              <button onclick="removeSlideItem(${i})" class="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 font-bold text-[10px]" title="حذف البطاقة">✕</button>
+        itemsBox.innerHTML = (sl.items || []).map((it, idx) => `
+          <div class="p-2.5 rounded-xl bg-slate-950/90 border border-white/15 space-y-1.5">
+            <div class="flex items-center justify-between gap-1.5">
+              <input value="${esc(it.icon)}" oninput="updateSlideItem(${idx}, 'icon', this.value)" class="w-12 px-2 py-1 rounded-lg bg-slate-900 border border-white/15 text-center text-sm" placeholder="🇸🇦" />
+              <input value="${esc(it.label)}" oninput="updateSlideItem(${idx}, 'label', this.value)" class="flex-1 px-2 py-1 rounded-lg bg-slate-900 border border-white/15 text-white font-bold text-xs" placeholder="عنوان البطاقة" />
+              <button onclick="removeSlideItem(${idx})" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-300 font-bold text-[11px]">حذف</button>
             </div>
-            <input value="${esc(it.value)}" oninput="updateSlideItem(${i}, 'value', this.value)" placeholder="مثال: اكتب هنا الشرح أو التفصيل التوضيحي للبطاقة..." class="w-full px-2 py-1 rounded-lg bg-slate-900 border border-white/10 text-slate-300 placeholder:text-slate-600" />
+            <input value="${esc(it.value)}" oninput="updateSlideItem(${idx}, 'value', this.value)" class="w-full px-2 py-1 rounded-lg bg-slate-900 border border-white/15 text-amber-300 font-bold text-xs" placeholder="القيمة أو الرقم أو التاريخ" />
+            <input value="${esc(it.desc)}" oninput="updateSlideItem(${idx}, 'desc', this.value)" class="w-full px-2 py-1 rounded-lg bg-slate-900 border border-white/15 text-slate-300 text-xs" placeholder="وصف مختصر للبطاقة" />
           </div>
         `).join('');
       }
-
-      const inpMinistry = document.getElementById('inpMinistry');
-      const inpSchool = document.getElementById('inpSchool');
-      const inpAuthor = document.getElementById('inpAuthor');
-      const inpPrincipal = document.getElementById('inpPrincipal');
-      if (inpMinistry) inpMinistry.value = state.meta.ministry || '';
-      if (inpSchool) inpSchool.value = state.meta.school || '';
-      if (inpAuthor) inpAuthor.value = state.meta.author || '';
-      if (inpPrincipal) inpPrincipal.value = state.meta.principal || '';
-
-      const selTransition = document.getElementById('selTransition');
-      const selTextMotion = document.getElementById('selTextMotion');
-      if (selTransition) selTransition.value = state.transition;
-      if (selTextMotion) selTextMotion.value = state.textMotion;
     }
 
     // ==========================================================================
-    // 5. محرك الانتقالات والتفاعل والحركة ثلاثية الأبعاد
+    // 5. محرك الانتقالات المسرحية والتنقل التفاعلي
     // ==========================================================================
-    function triggerTransitionTo(targetIndex) {
-      const styleId = state.transition === 'auto-distinct'
-        ? TRANSITION_POOL[targetIndex % TRANSITION_POOL.length].id
-        : state.transition;
-
-      const metaObj = TRANSITION_POOL.find(t => t.id === styleId) || TRANSITION_POOL[0];
-      const badge = document.getElementById('liveTransitionBadge');
-      if (badge) {
-        badge.textContent = `✨ ${metaObj.name}`;
-        badge.classList.remove('opacity-0');
-        badge.classList.add('opacity-100');
-        clearTimeout(badge._t);
-        badge._t = setTimeout(() => {
-          badge.classList.remove('opacity-100');
-          badge.classList.add('opacity-0');
-        }, 1200);
-      }
-
+    function triggerTransitionEffect(transType, oldHTML) {
+      const outLayer = document.getElementById('outgoingSlideLayer');
+      const inTarget = document.getElementById('slideCanvasTarget');
       const doorL = document.getElementById('mechDoorLeft');
       const doorR = document.getElementById('mechDoorRight');
+      const badge = document.getElementById('liveTransitionBadge');
 
-      if (styleId === 'trans-blast-doors' && doorL && doorR) {
-        doorL.className = 'w-1/2 h-full flex items-center justify-end pl-4 door-left-active';
-        doorR.className = 'w-1/2 h-full flex items-center justify-start pr-4 door-right-active';
-        setTimeout(() => {
-          state.currentIndex = targetIndex;
-          renderSlide();
-        }, 380);
-        setTimeout(() => {
-          doorL.className = 'w-1/2 h-full -translate-x-full flex items-center justify-end pl-4';
-          doorR.className = 'w-1/2 h-full translate-x-full flex items-center justify-start pr-4';
-        }, 920);
-        return;
+      if (badge) {
+        badge.textContent = `✨ ${TRANSITION_LABELS[transType] || 'انتقال تفاعلي'}`;
+        badge.classList.remove('opacity-0');
+        clearTimeout(badge._t);
+        badge._t = setTimeout(() => badge.classList.add('opacity-0'), 1100);
       }
 
-      if (styleId === 'trans-royal-curtains' && doorL && doorR) {
-        doorL.className = 'w-1/2 h-full flex items-center justify-end pl-4 curtain-left-active';
-        doorR.className = 'w-1/2 h-full flex items-center justify-start pr-4 curtain-right-active';
-        setTimeout(() => {
-          state.currentIndex = targetIndex;
-          renderSlide();
-        }, 400);
-        setTimeout(() => {
-          doorL.className = 'w-1/2 h-full -translate-x-full flex items-center justify-end pl-4';
-          doorR.className = 'w-1/2 h-full translate-x-full flex items-center justify-start pr-4';
-        }, 960);
-        return;
+      if (!inTarget) return;
+      inTarget.classList.remove('anim-in-page-flip', 'anim-in-3d-carousel', 'anim-in-origami-fold');
+      if (doorL && doorR) {
+        doorL.classList.remove('door-left-active', 'curtain-left-active');
+        doorR.classList.remove('door-right-active', 'curtain-right-active');
       }
+      void inTarget.offsetWidth;
 
-      const animMap = {
-        'trans-page-flip': { outClass: 'anim-out-page-flip', inClass: 'anim-in-page-flip' },
-        'trans-3d-carousel': { outClass: 'anim-out-3d-carousel', inClass: 'anim-in-3d-carousel' },
-        'trans-origami-fold': { outClass: 'anim-out-origami-fold', inClass: 'anim-in-origami-fold' },
-        'trans-radar-iris': { outClass: 'anim-out-radar-iris', inClass: 'anim-in-radar-iris' },
-        'trans-diagonal-slash': { outClass: 'anim-out-diagonal-slash', inClass: 'anim-in-diagonal-slash' }
-      };
+      if (transType === 'trans-blast-doors' && doorL && doorR) {
+        doorL.classList.add('door-left-active');
+        doorR.classList.add('door-right-active');
+      } else if (transType === 'trans-royal-curtains' && doorL && doorR) {
+        doorL.classList.add('curtain-left-active');
+        doorR.classList.add('curtain-right-active');
+      } else if (outLayer && oldHTML) {
+        outLayer.innerHTML = `<div class="w-full max-w-6xl mx-auto">${oldHTML}</div>`;
+        outLayer.classList.remove('hidden', 'anim-out-page-flip', 'anim-out-3d-carousel', 'anim-out-origami-fold');
+        void outLayer.offsetWidth;
+        if (transType === 'trans-page-flip') {
+          outLayer.classList.add('anim-out-page-flip');
+          inTarget.classList.add('anim-in-page-flip');
+        } else if (transType === 'trans-origami-fold') {
+          outLayer.classList.add('anim-out-origami-fold');
+          inTarget.classList.add('anim-in-origami-fold');
+        } else {
+          outLayer.classList.add('anim-out-3d-carousel');
+          inTarget.classList.add('anim-in-3d-carousel');
+        }
+        clearTimeout(outLayer._t);
+        outLayer._t = setTimeout(() => {
+          outLayer.classList.add('hidden');
+          outLayer.innerHTML = '';
+        }, 860);
+      }
+    }
 
-      const chosen = animMap[styleId] || animMap['trans-3d-carousel'];
-      state.currentIndex = targetIndex;
-      renderSlide(chosen);
+    function goToSlide(targetIdx) {
+      if (!state.slides.length) return;
+      const nextIdx = (targetIdx + state.slides.length) % state.slides.length;
+      const inTarget = document.getElementById('slideCanvasTarget');
+      const oldHTML = inTarget ? inTarget.innerHTML : '';
+      const transType = resolveTransitionForIndex(nextIdx);
+      state.currentIndex = nextIdx;
+      renderSlide();
+      triggerTransitionEffect(transType, oldHTML);
     }
 
     function nextSlide() {
-      const next = (state.currentIndex + 1) % state.slides.length;
-      triggerTransitionTo(next);
+      goToSlide(state.currentIndex + 1);
     }
 
     function prevSlide() {
-      const prev = (state.currentIndex - 1 + state.slides.length) % state.slides.length;
-      triggerTransitionTo(prev);
-    }
-
-    function goToSlide(idx) {
-      if (idx >= 0 && idx < state.slides.length && idx !== state.currentIndex) {
-        triggerTransitionTo(idx);
-      }
-    }
-
-    function previewCurrentTransition() {
-      triggerTransitionTo(state.currentIndex);
+      goToSlide(state.currentIndex - 1);
     }
 
     function handleStageClick(e) {
-      if (e.target.closest('button, input, textarea, select, a, label')) return;
-      const ring = document.createElement('div');
-      ring.className = 'click-ripple-ring';
-      ring.style.left = `${e.clientX}px`;
-      ring.style.top = `${e.clientY}px`;
-      document.body.appendChild(ring);
-      setTimeout(() => ring.remove(), 680);
+      if (e.target.closest('button, input, textarea, select, a')) return;
       nextSlide();
     }
 
+    function previewCurrentTransition() {
+      const inTarget = document.getElementById('slideCanvasTarget');
+      const oldHTML = inTarget ? inTarget.innerHTML : '';
+      const transType = resolveTransitionForIndex(state.currentIndex);
+      renderSlide();
+      triggerTransitionEffect(transType, oldHTML);
+    }
+
     function handleParallaxMove(e) {
-      const viewport = document.getElementById('stageContentViewport');
       const target = document.getElementById('slideCanvasTarget');
-      if (!viewport || !target) return;
-      const rect = viewport.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      target.style.transform = `rotateY(${(x * 5).toFixed(2)}deg) rotateX(${(-y * 5).toFixed(2)}deg)`;
+      if (!target) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
+      const y = ((e.clientY - rect.top) / rect.height - 0.5) * -6;
+      target.style.transform = `rotateY(${x.toFixed(2)}deg) rotateX(${y.toFixed(2)}deg)`;
     }
 
     function resetParallaxMove() {
       const target = document.getElementById('slideCanvasTarget');
-      if (target) {
-        target.style.transform = 'rotateY(0deg) rotateX(0deg)';
-      }
+      if (target) target.style.transform = 'rotateY(0deg) rotateX(0deg)';
     }
 
+    // ==========================================================================
+    // 6. إدارة التحرير والصفحات والثيمات والصوت
+    // ==========================================================================
     function toggleDrawer() {
       const drawer = document.getElementById('studioDrawer');
-      if (drawer) drawer.classList.toggle('hidden');
+      if (!drawer) return;
+      drawer.classList.toggle('hidden');
     }
 
     function switchTab(tabName) {
-      ['pages', 'camo', 'motion'].forEach(name => {
-        const panel = document.getElementById(`tabPanel-${name}`);
-        const btn = document.getElementById(`tabBtn-${name}`);
-        if (panel) panel.classList.toggle('hidden', name !== tabName);
+      ['pages', 'camo', 'motion'].forEach(t => {
+        const panel = document.getElementById(`tabPanel-${t}`);
+        const btn = document.getElementById(`tabBtn-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== tabName);
         if (btn) {
-          if (name === tabName) {
-            btn.className = 'py-2 rounded-xl text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition';
-          } else {
-            btn.className = 'py-2 rounded-xl text-xs font-extrabold text-slate-400 hover:text-white transition';
-          }
+          btn.className = t === tabName
+            ? 'py-2 rounded-xl text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition'
+            : 'py-2 rounded-xl text-xs font-extrabold text-slate-400 hover:text-white transition';
         }
       });
     }
@@ -1557,101 +1486,57 @@
       const preset = NATIONAL_PRESETS[key];
       if (!preset) return;
       state.theme = preset.theme;
+      state.shape = preset.shape || 'auto-distinct';
       state.slides = JSON.parse(JSON.stringify(preset.slides));
       state.currentIndex = 0;
       renderSlide();
-      notify('تم تحميل المبادرة الوطنية الجاهزة');
+      notify('تم تحميل المبادرة الوطنية بنجاح');
     }
 
-    function createGuidedBlankSlide(pageNum = 1) {
+    function createBlankSlideObj(layout = 'blank') {
       return {
-        layout: 'hero',
-        badge: `مثال للشعار العلوي: مبادرة وطنية • صفحة ${pageNum}`,
-        title: 'اكتب هنا عنوان المبادرة أو الصفحة الرئيسي',
-        subtitle: 'مثال للعنوان الفرعي: معاً نصنع الأثر ونعزز الانتماء للوطن',
-        description: 'مثال للنص التعريفي: اكتب هنا نبذة واضحة عن فكرة المبادرة وأهدافها والفئة المستهدفة بأسلوب جذاب ومختصر.',
+        layout,
+        badge: 'مثال: مبادرة اليوم الوطني ٩٦ • ١٤٤٨هـ',
+        title: 'اكتب هنا عنوان المبادرة الرئيسي',
+        subtitle: 'مثال: معاً نبني مجد الوطن ونحقق الطموح',
+        description: 'اكتب هنا نبذة تعريفية مختصرة وواضحة حول أهداف المبادرة ورسالتها التربوية والوطنية.',
         items: [
-          { icon: '🇸🇦', label: 'مثال الركيزة الأولى: الرؤية', value: 'اكتب هنا شرحاً مختصراً للمحور أو الهدف الأول في المبادرة.' },
-          { icon: '🎯', label: 'مثال الركيزة الثانية: التنفيذ', value: 'اكتب هنا آلية التنفيذ أو الفعالية المصاحبة للمناسبة.' },
-          { icon: '🌟', label: 'مثال الركيزة الثالثة: الأثر', value: 'اكتب هنا النتيجة المتوقعة والقيمة الوطنية المكتسبة.' }
+          { icon: '🇸🇦', label: 'الهدف الأول (مثال)', value: 'قيمة أو رقم', desc: 'اكتب هنا شرحاً مختصراً للمحور أو الهدف الأول.' },
+          { icon: '🎯', label: 'الهدف الثاني (مثال)', value: 'قيمة أو رقم', desc: 'اكتب هنا شرحاً مختصراً للمحور أو الهدف الثاني.' },
+          { icon: '🏆', label: 'الهدف الثالث (مثال)', value: 'قيمة أو رقم', desc: 'اكتب هنا شرحاً مختصراً للمحور أو الهدف الثالث.' }
         ]
       };
     }
 
     function startBlankInitiativeWithExamples() {
-      state.slides = [createGuidedBlankSlide(1)];
+      state.slides = [createBlankSlideObj('blank')];
       state.currentIndex = 0;
       renderSlide();
-      notify('✨ تم فتح مبادرة جديدة فارغة مزودة بأمثلة توضيحية للكتابة');
+      notify('تم إنشاء مبادرة جديدة فارغة بأمثلة توضيحية');
     }
 
     function clearAllSlidesToBlank() {
       state.slides = [{
-        layout: 'hero',
+        layout: 'blank',
         badge: '',
         title: '',
         subtitle: '',
         description: '',
         items: [
-          { icon: '🇸🇦', label: '', value: '' },
-          { icon: '✨', label: '', value: '' },
-          { icon: '🏆', label: '', value: '' }
+          { icon: '🇸🇦', label: '', value: '', desc: '' },
+          { icon: '✨', label: '', value: '', desc: '' }
         ]
       }];
       state.currentIndex = 0;
       renderSlide();
-      notify('🧹 تم حذف جميع الشرائح السابقة وتجهيز صفحة فارغة للكتابة');
-    }
-
-    function clearCurrentSlideFields() {
-      const cur = state.slides[state.currentIndex];
-      if (!cur) return;
-      cur.badge = '';
-      cur.title = '';
-      cur.subtitle = '';
-      cur.description = '';
-      cur.items = (cur.items || []).map(it => ({ icon: it.icon || '🇸🇦', label: '', value: '' }));
-      renderSlide();
-      notify('تم تفريغ حقول الشريحة الحالية للكتابة المباشرة');
-    }
-
-    function addItemToCurrentSlide() {
-      const cur = state.slides[state.currentIndex];
-      if (!cur) return;
-      cur.items = cur.items || [];
-      cur.items.push({
-        icon: '✨',
-        label: 'مثال: عنوان البطاقة الجديدة',
-        value: 'اكتب هنا وصف أو تفاصيل هذا العنصر'
-      });
-      renderSlide();
-      notify('تمت إضافة بطاقة جديدة للشريحة');
-    }
-
-    function removeSlideItem(itemIdx) {
-      const cur = state.slides[state.currentIndex];
-      if (!cur || !cur.items) return;
-      if (cur.items.length <= 1) {
-        notify('يفضل بقاء بطاقة واحدة على الأقل في الشريحة');
-        return;
-      }
-      cur.items.splice(itemIdx, 1);
-      renderSlide();
+      notify('تم حذف جميع الشرائح السابقة والبدء بصفحة نظيفة');
     }
 
     function addNewSlide(layout) {
-      const nextNum = state.slides.length + 1;
-      const templates = {
-        blank: createGuidedBlankSlide(nextNum),
-        hero: { layout: 'hero', badge: 'صفحة رئيسية جديدة', title: 'عنوان المبادرة الوطنية', subtitle: 'شعار ملهم يعبر عن الانتماء', description: 'اكتب هنا وصف الصفحة ورسالتها الوطنية.', items: [{ icon: '🇸🇦', label: 'ركيزة أولى', value: 'وصف مختصر' }, { icon: '✨', label: 'ركيزة ثانية', value: 'وصف مختصر' }, { icon: '🏆', label: 'ركيزة ثالثة', value: 'وصف مختصر' }] },
-        bento: { layout: 'bento', badge: 'محاور وأهداف', title: 'أهداف المبادرة', subtitle: 'رؤية واضحة وأثر مستدام', description: 'أبرز المحاور التي تحققها المبادرة.', items: [{ icon: '🎯', label: 'الهدف الأول', value: 'تعزيز القيم الوطنية' }, { icon: '🤝', label: 'الهدف الثاني', value: 'المشاركة المجتمعية' }, { icon: '🌟', label: 'الهدف الثالث', value: 'الإبداع والتميز' }, { icon: '📚', label: 'الهدف الرابع', value: 'الوعي والمعرفة' }] },
-        radar: { layout: 'radar', badge: 'مؤشرات وإحصاءات', title: 'أرقام وإنجازات', subtitle: 'نتائج ملموسة نفخر بها', description: 'مؤشرات الأداء والمشاركة في المبادرة.', items: [{ icon: '📊', label: '١٠٠٪', value: 'نسبة التفاعل والمشاركة' }, { icon: '🏅', label: '+٥٠٠', value: 'مشارك ومبادرة طلابية' }, { icon: '🇸🇦', label: 'رؤية ٢٠٣٠', value: 'مواكبة مستهدفات الوطن' }] },
-        timeline: { layout: 'timeline', badge: 'مسار زمني', title: 'محطات مضيئة', subtitle: 'تسلسل الإنجازات والفعاليات', description: 'أهم المحطات الزمنية المرتبطة بالمناسبة.', items: [{ icon: '٠١', label: 'المرحلة الأولى', value: 'الإعداد والتعريف بالمبادرة' }, { icon: '٠٢', label: 'المرحلة الثانية', value: 'التنفيذ والفعاليات التفاعلية' }, { icon: '٠٣', label: 'المرحلة الثالثة', value: 'التكريم والتوثيق الختامي' }] }
-      };
-      state.slides.push(templates[layout] || templates.hero);
+      state.slides.push(createBlankSlideObj(layout));
       state.currentIndex = state.slides.length - 1;
       renderSlide();
-      notify(layout === 'blank' ? 'تمت إضافة صفحة فارغة مع أمثلة توضيحية' : 'تمت إضافة صفحة جديدة');
+      notify('تمت إضافة صفحة جديدة');
     }
 
     function duplicateCurrentSlide() {
@@ -1664,36 +1549,67 @@
 
     function deleteCurrentSlide() {
       if (state.slides.length <= 1) {
-        notify('لا يمكن حذف الصفحة الوحيدة');
+        clearAllSlidesToBlank();
         return;
       }
       state.slides.splice(state.currentIndex, 1);
-      state.currentIndex = Math.max(0, state.currentIndex - 1);
+      if (state.currentIndex >= state.slides.length) state.currentIndex = state.slides.length - 1;
       renderSlide();
       notify('تم حذف الصفحة');
     }
 
-    function updateCurrentSlideField(field, val) {
-      state.slides[state.currentIndex][field] = val;
+    function clearCurrentSlideFields() {
+      const sl = state.slides[state.currentIndex];
+      if (!sl) return;
+      sl.badge = '';
+      sl.title = '';
+      sl.subtitle = '';
+      sl.description = '';
+      sl.items = (sl.items || []).map(it => ({ icon: it.icon || '🇸🇦', label: '', value: '', desc: '' }));
       renderSlide();
+      notify('تم تفريغ حقول الشريحة الحالية');
     }
 
-    function updateSlideItem(itemIdx, field, val) {
-      if (state.slides[state.currentIndex].items[itemIdx]) {
-        state.slides[state.currentIndex].items[itemIdx][field] = val;
+    function updateCurrentSlideField(field, value) {
+      if (state.slides[state.currentIndex]) {
+        state.slides[state.currentIndex][field] = value;
         renderSlide();
       }
     }
 
-    function updateMetaField(field, val) {
-      state.meta[field] = val;
+    function updateMetaField(field, value) {
+      state.meta[field] = value;
+      saveState();
+    }
+
+    function addItemToCurrentSlide() {
+      const sl = state.slides[state.currentIndex];
+      if (!sl) return;
+      sl.items = sl.items || [];
+      sl.items.push({ icon: '🇸🇦', label: 'بطاقة جديدة', value: '١٠٠٪', desc: 'وصف مختصر للبطاقة.' });
       renderSlide();
+    }
+
+    function updateSlideItem(idx, key, val) {
+      const sl = state.slides[state.currentIndex];
+      if (sl && sl.items && sl.items[idx]) {
+        sl.items[idx][key] = val;
+        renderSlide();
+      }
+    }
+
+    function removeSlideItem(idx) {
+      const sl = state.slides[state.currentIndex];
+      if (sl && sl.items) {
+        sl.items.splice(idx, 1);
+        renderSlide();
+      }
     }
 
     function setTheme(themeClass) {
       state.theme = themeClass;
       renderSlide();
-      notify('تم تغيير نمط التمويه والألوان');
+      notify('تم تغيير الهوية والتمويه');
     }
 
     function setCardShape(shapeClass) {
@@ -1705,17 +1621,15 @@
     function setTransitionStyle(val) {
       state.transition = val;
       saveState();
-      notify('تم تحديث حركة التنقل');
+      previewCurrentTransition();
     }
 
     function setTextMotionStyle(val) {
       state.textMotion = val;
       renderSlide();
-      notify('تم تحديث حركة النصوص');
     }
 
     function enterPresentationMode() {
-      state.isPresenting = true;
       document.getElementById('studioTopBar')?.classList.add('hidden');
       document.getElementById('studioDrawer')?.classList.add('hidden');
       document.getElementById('presentationTopHud')?.classList.remove('hidden');
@@ -1725,7 +1639,6 @@
     }
 
     function exitPresentationMode() {
-      state.isPresenting = false;
       document.getElementById('studioTopBar')?.classList.remove('hidden');
       document.getElementById('studioDrawer')?.classList.remove('hidden');
       document.getElementById('presentationTopHud')?.classList.add('hidden');
@@ -1735,84 +1648,62 @@
     }
 
     function toggleAutoSlide() {
-      const icon = document.getElementById('dockAutoIcon');
-      if (state.autoPlayTimer) {
-        clearInterval(state.autoPlayTimer);
-        state.autoPlayTimer = null;
-        if (icon) icon.setAttribute('data-lucide', 'play-circle');
+      if (autoSlideTimer) {
+        clearInterval(autoSlideTimer);
+        autoSlideTimer = null;
         notify('تم إيقاف التشغيل التلقائي');
       } else {
-        state.autoPlayTimer = setInterval(nextSlide, 5000);
-        if (icon) icon.setAttribute('data-lucide', 'pause-circle');
-        notify('تم تفعيل العرض التلقائي (كل ٥ ثوانٍ)');
+        autoSlideTimer = setInterval(nextSlide, 5500);
+        notify('تم تفعيل العرض التلقائي كل ٥ ثوانٍ');
       }
-      if (window.lucide) window.lucide.createIcons();
     }
-
-    // مولد اللحن الوطني المدمج (Web Audio API) + دعم الملفات الصوتية
-    let audioCtx = null;
-    let synthPlaying = false;
-    let synthTimer = null;
 
     function toggleNationalAudio() {
       const customPlayer = document.getElementById('customAudioPlayer');
-      const dockText = document.getElementById('dockAudioText');
       const sideBtn = document.getElementById('sideAudioBtn');
+      const dockText = document.getElementById('dockAudioText');
 
-      if (customPlayer && customPlayer.src) {
-        if (customPlayer.paused) {
-          customPlayer.play();
-          if (dockText) dockText.textContent = 'إيقاف الصوت الوطني';
-          if (sideBtn) sideBtn.textContent = '⏸ إيقاف الصوت';
-        } else {
-          customPlayer.pause();
-          if (dockText) dockText.textContent = 'تشغيل الصوت الوطني';
-          if (sideBtn) sideBtn.textContent = '▶ تشغيل الصوت';
-        }
+      if (isAudioPlaying) {
+        isAudioPlaying = false;
+        if (customPlayer) customPlayer.pause();
+        if (anthemLoopTimer) { clearInterval(anthemLoopTimer); anthemLoopTimer = null; }
+        if (sideBtn) sideBtn.textContent = '▶ تشغيل اللحن الوطني المدمج';
+        if (dockText) dockText.textContent = 'تشغيل الصوت الوطني';
         return;
       }
 
-      if (synthPlaying) {
-        synthPlaying = false;
-        clearInterval(synthTimer);
-        if (dockText) dockText.textContent = 'تشغيل الصوت الوطني';
-        if (sideBtn) sideBtn.textContent = '▶ تشغيل اللحن الوطني المدمج';
+      isAudioPlaying = true;
+      if (sideBtn) sideBtn.textContent = '⏸ إيقاف الصوت الوطني';
+      if (dockText) dockText.textContent = 'إيقاف الصوت الوطني';
+
+      if (customPlayer && customPlayer.src) {
+        customPlayer.play().catch(() => {});
         return;
       }
 
       try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContext();
         if (audioCtx.state === 'suspended') audioCtx.resume();
-        synthPlaying = true;
-        if (dockText) dockText.textContent = 'إيقاف الصوت الوطني';
-        if (sideBtn) sideBtn.textContent = '⏸ إيقاف اللحن الوطني';
-
-        const melody = [
-          [392.00, 0.35], [440.00, 0.35], [493.88, 0.45], [523.25, 0.55],
-          [587.33, 0.45], [523.25, 0.35], [493.88, 0.45], [440.00, 0.55],
-          [392.00, 0.45], [493.88, 0.45], [587.33, 0.65], [659.25, 0.75]
-        ];
+        const notes = [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 440.00, 392.00];
         let step = 0;
-        const playNote = () => {
-          if (!synthPlaying) return;
-          const [freq, dur] = melody[step % melody.length];
+        const playStep = () => {
+          if (!isAudioPlaying) return;
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
           osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          osc.frequency.value = notes[step % notes.length];
           gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.55);
           osc.connect(gain);
           gain.connect(audioCtx.destination);
           osc.start();
-          osc.stop(audioCtx.currentTime + dur);
+          osc.stop(audioCtx.currentTime + 0.58);
           step++;
         };
-        playNote();
-        synthTimer = setInterval(playNote, 480);
-      } catch (e) {
-        notify('تعذر تشغيل الصوت في المتصفح');
-      }
+        playStep();
+        anthemLoopTimer = setInterval(playStep, 600);
+      } catch (e) {}
     }
 
     function handleCustomAudioUpload(e) {
@@ -1820,67 +1711,70 @@
       if (!file) return;
       const customPlayer = document.getElementById('customAudioPlayer');
       if (customPlayer) {
-        if (synthPlaying) toggleNationalAudio();
         customPlayer.src = URL.createObjectURL(file);
-        customPlayer.play().catch(() => {});
-        const dockText = document.getElementById('dockAudioText');
-        if (dockText) dockText.textContent = 'إيقاف الصوت الوطني';
-        notify('تم تحميل وتشغيل الملف الصوتي');
+        isAudioPlaying = false;
+        toggleNationalAudio();
+        notify('تم تشغيل الملف الصوتي المرفوع');
       }
     }
 
     // ==========================================================================
-    // 7. الطباعة A4
+    // 7. الطباعة A4 - كل شريحة كاملة في صفحة واحدة مع تذييل اعتماد واضح
     // ==========================================================================
     function prepareAndPrint() {
       const printBox = document.getElementById('printAllContainer');
       const total = state.slides.length;
+      const cleanAuthor = String(state.meta.author || '').replace(/^إعداد وتنفيذ:\s*/i, '').trim() || '....................';
+      const cleanPrincipal = String(state.meta.principal || '').replace(/^مدير المدرسة:\s*/i, '').trim() || '....................';
+
       printBox.innerHTML = state.slides.map((sl, i) => {
         const shapeClass = resolveShapeForIndex(i);
         const slideBody = buildDistinctSlideHTML(sl, shapeClass);
         return `
           <div class="print-page-a4 ${state.theme}">
             <!-- ترويسة رسمية علوية لكل صفحة -->
-            <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/20">
+            <div class="flex items-center justify-between pb-2.5 mb-2 border-b border-white/25 shrink-0">
               <div class="text-right space-y-0.5">
                 <div class="text-xs font-black text-white">${esc(state.meta.ministry)}</div>
                 <div class="text-xs font-extrabold" style="color: var(--accent-secondary)">${esc(state.meta.school)}</div>
               </div>
-              <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-black/50 border" style="border-color: var(--accent-primary)">
-                <span class="text-lg">🇸🇦</span>
+              <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-black/60 border" style="border-color: var(--accent-primary)">
+                <span class="text-base">🇸🇦</span>
                 <span class="text-xs font-black text-white">تقرير توثيق مبادرة وطنية</span>
               </div>
               <div class="text-left">
-                <span class="px-3 py-1 rounded-full bg-black/55 border text-xs font-black" style="border-color: var(--accent-secondary); color: var(--accent-secondary)">
+                <span class="px-3 py-1 rounded-full bg-black/65 border text-xs font-black" style="border-color: var(--accent-secondary); color: var(--accent-secondary)">
                   صفحة ${i + 1} من ${total}
                 </span>
               </div>
             </div>
 
-            <!-- محتوى الشريحة بنفس التصميم والتمويه والأشكال -->
-            <div class="my-auto py-2">
+            <!-- محتوى الشريحة بنفس التصميم والتمويه والأشكال داخل حدود الصفحة الواحدة -->
+            <div class="print-slide-body">
               ${slideBody}
             </div>
 
-            <!-- تذييل الاعتماد الرسمي يظهر فيه الاسم والمدرسة والمدير -->
-            <div class="mt-5 pt-3 border-t border-white/20 grid grid-cols-3 gap-3 text-center">
-              <div class="p-2.5 rounded-xl bg-black/55 border border-white/15">
-                <div class="text-[10px] font-bold text-slate-400 mb-0.5">المدرسة / الجهة المنفذة</div>
-                <div class="text-xs font-black text-white">${esc(state.meta.school)}</div>
+            <!-- تذييل الاعتماد الرسمي في أسفل الصفحة يظهر اسم معد المبادرة والمدرسة والمدير بوضوح -->
+            <div class="mt-2 pt-2.5 border-t-2 shrink-0 grid grid-cols-3 gap-2.5 text-center" style="border-color: var(--accent-secondary)">
+              <div class="p-2.5 rounded-xl bg-slate-950/90 border border-white/25">
+                <div class="text-[10px] font-bold text-slate-300 mb-1">المدرسة / الجهة المنفذة</div>
+                <div class="text-xs font-black text-white leading-snug">${esc(state.meta.school)}</div>
               </div>
-              <div class="p-2.5 rounded-xl bg-black/55 border border-white/15">
-                <div class="text-[10px] font-bold text-slate-400 mb-0.5">إعداد وتنفيذ</div>
-                <div class="text-xs font-black" style="color: var(--accent-primary)">${esc(state.meta.author)}</div>
+              <div class="p-2.5 rounded-xl bg-slate-950/90 border-2" style="border-color: var(--accent-primary)">
+                <div class="text-[10px] font-bold text-slate-300 mb-1">معد ومنفذ المبادرة</div>
+                <div class="text-sm font-black leading-snug" style="color: var(--accent-primary)">${esc(cleanAuthor)}</div>
+                <div class="text-[9px] text-slate-400 mt-1">التوقيع: ..........................</div>
               </div>
-              <div class="p-2.5 rounded-xl bg-black/55 border border-white/15">
-                <div class="text-[10px] font-bold text-slate-400 mb-0.5">اعتماد مدير المدرسة</div>
-                <div class="text-xs font-black" style="color: var(--accent-secondary)">${esc(state.meta.principal || 'مدير المدرسة')}</div>
+              <div class="p-2.5 rounded-xl bg-slate-950/90 border-2" style="border-color: var(--accent-secondary)">
+                <div class="text-[10px] font-bold text-slate-300 mb-1">اعتماد مدير المدرسة</div>
+                <div class="text-sm font-black leading-snug" style="color: var(--accent-secondary)">${esc(cleanPrincipal)}</div>
+                <div class="text-[9px] text-slate-400 mt-1">التوقيع والختم: ..................</div>
               </div>
             </div>
           </div>
         `;
       }).join('');
-      notify('جاري تجهيز المعاينة المنسقة للطباعة (A4)...');
+      notify('جاري تجهيز الطباعة المنسقة (كل شريحة في صفحة واحدة)...');
       setTimeout(() => window.print(), 250);
     }
 
