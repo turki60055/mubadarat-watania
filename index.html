@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;800;900&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <style>
+    <style>
     :root {
       --bg-base: #04150f;
       --bg-secondary: #0a291e;
@@ -546,9 +546,22 @@
         display: none !important;
       }
     }
+
+    /* ضبط التمرير والمقاسات على شاشات الجوال */
+    @media (max-width: 767px) {
+      #studioDrawer input,
+      #studioDrawer textarea,
+      #studioDrawer select {
+        font-size: 14px !important;
+        padding: 0.65rem 0.85rem !important;
+      }
+      #studioDrawer label {
+        font-size: 12px !important;
+      }
+    }
   </style>
 </head>
-<body class="h-screen w-screen overflow-hidden flex flex-col select-none bg-slate-950 text-slate-100">
+<body class="h-[100dvh] w-screen overflow-hidden flex flex-col select-none bg-slate-950 text-slate-100">
 
   <!-- إشعار تفاعلي عائم -->
   <div id="toastAlert" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-slate-900/95 border border-emerald-500/50 text-emerald-300 text-xs font-extrabold shadow-2xl opacity-0 pointer-events-none transition-all duration-300 backdrop-blur-xl">
@@ -607,35 +620,40 @@
   <!-- ==========================================================================
        2. مساحة العمل الرئيسية (تقسيم ذكي للجوال: المعاينة في الأعلى ولوحة التحكم في الأسفل)
   ========================================================================== -->
-  <div class="flex-1 flex flex-col-reverse md:flex-row overflow-hidden relative">
+  <div class="flex-1 min-h-0 flex flex-col-reverse md:flex-row overflow-hidden relative">
 
     <!-- اللوحة الجانبية/السفلية للتحرير والتخصيص -->
-    <aside id="studioDrawer" class="relative z-30 w-full md:w-80 lg:w-96 h-[55%] md:h-full bg-slate-900/95 border-t-2 md:border-t-0 md:border-l border-emerald-500/30 md:border-white/10 backdrop-blur-2xl flex flex-col overflow-hidden transition-all duration-300 shrink-0 shadow-2xl">
-      <!-- شريط عنوان مصغر للوحة التحكم على الجوال -->
-      <div class="md:hidden flex items-center justify-between px-3 py-1.5 bg-slate-950/90 border-b border-white/10">
-        <span class="text-[11px] font-black text-emerald-300 flex items-center gap-1.5">
+    <aside id="studioDrawer" data-mobile-mode="split" class="relative z-30 w-full md:w-80 lg:w-96 h-[62%] md:h-full min-h-0 bg-slate-900/95 border-t-2 md:border-t-0 md:border-l border-emerald-500/40 md:border-white/10 backdrop-blur-2xl flex flex-col overflow-hidden transition-all duration-300 shrink-0 shadow-2xl">
+      <!-- شريط تحكم ذكي للجوال للتبديل بين التحرير الكامل والمعاينة -->
+      <div class="md:hidden flex items-center justify-between gap-1.5 px-3 py-2 bg-slate-950 border-b border-white/10 shrink-0">
+        <span class="text-xs font-black text-emerald-300 flex items-center gap-1">
           <span>⚙️</span>
-          <span>لوحة التحكم والتحرير الفوري</span>
+          <span>لوحة التحكم</span>
         </span>
-        <button onclick="toggleDrawer()" class="px-2.5 py-1 rounded-lg bg-white/10 text-[10px] font-bold text-slate-200">
-          تكبير العرض ⤢
-        </button>
+        <div class="flex items-center gap-1.5">
+          <button onclick="toggleMobileDrawerExpand()" id="mobileExpandBtn" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-black text-emerald-200">
+            توسيع اللوحة ⤢
+          </button>
+          <button onclick="toggleDrawer()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-[11px] font-black text-amber-200">
+            معاينة كاملة 👁️
+          </button>
+        </div>
       </div>
       <!-- تبويبات اللوحة -->
-      <div class="grid grid-cols-3 border-b border-white/10 bg-slate-950/60 p-1.5 gap-1 shrink-0">
-        <button id="tabBtn-pages" onclick="switchTab('pages')" class="py-2 rounded-xl text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition">
-          الصفحات والمحتوى
+      <div class="grid grid-cols-3 border-b border-white/10 bg-slate-950/80 p-1.5 gap-1.5 shrink-0">
+        <button id="tabBtn-pages" onclick="switchTab('pages')" class="py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition leading-tight">
+          📄 الصفحات والمحتوى
         </button>
-        <button id="tabBtn-camo" onclick="switchTab('camo')" class="py-2 rounded-xl text-xs font-extrabold text-slate-400 hover:text-white transition">
-          التمويه والأشكال
+        <button id="tabBtn-camo" onclick="switchTab('camo')" class="py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-extrabold text-slate-300 hover:text-white bg-white/5 transition leading-tight">
+          🛡️ التمويه والأشكال
         </button>
-        <button id="tabBtn-motion" onclick="switchTab('motion')" class="py-2 rounded-xl text-xs font-extrabold text-slate-400 hover:text-white transition">
-          التنقل والصوت
+        <button id="tabBtn-motion" onclick="switchTab('motion')" class="py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-extrabold text-slate-300 hover:text-white bg-white/5 transition leading-tight">
+          🎬 التنقل والصوت
         </button>
       </div>
 
       <!-- محتوى التبويبات -->
-      <div class="flex-1 overflow-y-auto p-4 space-y-4 text-xs">
+      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3.5 sm:p-4 pb-16 space-y-4 text-xs">
 
         <!-- تبويب 1: الصفحات والمحتوى -->
         <div id="tabPanel-pages" class="space-y-4">
@@ -815,7 +833,13 @@
     <!-- ==========================================================================
          3. مسرح العرض التفاعلي الرئيسي (Interactive Stage)
     ========================================================================== -->
-    <main id="mainStageContainer" class="flex-1 min-h-[42%] md:min-h-0 flex flex-col justify-between relative overflow-hidden theme-royal-green">
+    <main id="mainStageContainer" class="flex-1 min-h-[38%] md:min-h-0 flex flex-col justify-between relative overflow-hidden theme-royal-green">
+
+      <!-- زر عائم سريع للعودة للوحة التحكم عند إخفائها على الجوال -->
+      <button onclick="toggleDrawer()" id="mobileFloatingEditBtn" class="hidden md:hidden fixed bottom-16 right-3 z-40 px-4 py-2.5 rounded-full bg-emerald-500 text-slate-950 font-black text-xs shadow-2xl border-2 border-white/40 flex items-center gap-1.5">
+        <span>⚙️</span>
+        <span>فتح لوحة التحكم</span>
+      </button>
 
       <!-- شريط علوي يظهر فقط في وضع العرض الكامل -->
       <div id="presentationTopHud" class="hidden absolute top-4 right-4 left-4 z-40 flex items-center justify-between pointer-events-none">
@@ -1499,8 +1523,40 @@
     // ==========================================================================
     function toggleDrawer() {
       const drawer = document.getElementById('studioDrawer');
+      const stage = document.getElementById('mainStageContainer');
+      const floatBtn = document.getElementById('mobileFloatingEditBtn');
       if (!drawer) return;
-      drawer.classList.toggle('hidden');
+      const willHide = !drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', willHide);
+      if (stage) stage.classList.remove('hidden');
+      if (floatBtn) {
+        if (willHide && window.innerWidth < 768) {
+          floatBtn.classList.remove('hidden');
+        } else {
+          floatBtn.classList.add('hidden');
+        }
+      }
+    }
+
+    function toggleMobileDrawerExpand() {
+      const drawer = document.getElementById('studioDrawer');
+      const stage = document.getElementById('mainStageContainer');
+      const btn = document.getElementById('mobileExpandBtn');
+      if (!drawer || !stage) return;
+      const isExpanded = drawer.dataset.mobileMode === 'full';
+      if (isExpanded) {
+        drawer.dataset.mobileMode = 'split';
+        drawer.classList.remove('h-full');
+        drawer.classList.add('h-[62%]');
+        stage.classList.remove('hidden');
+        if (btn) btn.textContent = 'توسيع اللوحة ⤢';
+      } else {
+        drawer.dataset.mobileMode = 'full';
+        drawer.classList.remove('h-[62%]');
+        drawer.classList.add('h-full');
+        stage.classList.add('hidden');
+        if (btn) btn.textContent = 'إظهار المعاينة ⤡';
+      }
     }
 
     function switchTab(tabName) {
@@ -1510,8 +1566,8 @@
         if (panel) panel.classList.toggle('hidden', t !== tabName);
         if (btn) {
           btn.className = t === tabName
-            ? 'py-2 rounded-xl text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition'
-            : 'py-2 rounded-xl text-xs font-extrabold text-slate-400 hover:text-white transition';
+            ? 'py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition leading-tight'
+            : 'py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-extrabold text-slate-300 hover:text-white bg-white/5 transition leading-tight';
         }
       });
     }
