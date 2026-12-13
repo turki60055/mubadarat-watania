@@ -502,7 +502,11 @@
 
     /* تنسيقات الطباعة A4 */
     @media print {
-      body { background: #fff !important; color: #000 !important; overflow: visible !important; }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body { background: #020617 !important; color: #f8fafc !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; }
       #studioTopBar, #studioDrawer, #floatingBottomDock, #toastAlert, #presentationTopHud, #mainStageContainer {
         display: none !important;
       }
@@ -512,14 +516,30 @@
       .print-page-a4 {
         page-break-after: always;
         break-after: page;
-        padding: 28px;
-        border: 2px solid #065f46;
-        margin-bottom: 16px;
-        border-radius: 16px;
-        background: #fff;
-        color: #0f172a;
+        min-height: 278mm;
+        padding: 14mm 14mm 12mm 14mm;
+        border: 3px solid var(--accent-secondary);
+        border-radius: 20px;
+        margin: 6mm auto;
+        width: 196mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+        animation: none !important;
+        box-shadow: none !important;
       }
       .print-page-a4:last-child { page-break-after: auto; break-after: auto; }
+      .print-page-a4 .kinetic-word {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        animation: none !important;
+      }
+      .print-page-a4 .kinetic-title-plate::after {
+        display: none !important;
+      }
     }
   </style>
 </head>
@@ -682,40 +702,53 @@
           <!-- بيانات التوثيق المدرسي -->
           <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
             <h3 class="font-black text-emerald-300">بيانات الاعتماد والتوثيق المدرسي</h3>
-            <input id="inpMinistry" oninput="updateMetaField('ministry', this.value)" type="text" placeholder="الوزارة" class="w-full px-3 py-1.5 rounded-xl bg-slate-950 border border-white/15 text-white font-bold" />
-            <input id="inpSchool" oninput="updateMetaField('school', this.value)" type="text" placeholder="الإدارة والمدرسة" class="w-full px-3 py-1.5 rounded-xl bg-slate-950 border border-white/15 text-white font-bold" />
-            <input id="inpAuthor" oninput="updateMetaField('author', this.value)" type="text" placeholder="المعد / المنفذ" class="w-full px-3 py-1.5 rounded-xl bg-slate-950 border border-white/15 text-white font-bold" />
+            <div>
+              <label class="block text-[11px] text-slate-400 font-bold mb-1">الجهة / الوزارة</label>
+              <input id="inpMinistry" oninput="updateMetaField('ministry', this.value)" type="text" placeholder="المملكة العربية السعودية - وزارة التعليم" class="w-full px-3 py-1.5 rounded-xl bg-slate-950 border border-white/15 text-white font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-bold mb-1">الإدارة واسم المدرسة</label>
+              <input id="inpSchool" oninput="updateMetaField('school', this.value)" type="text" placeholder="مثال: إدارة تعليم نجران - مدرسة..." class="w-full px-3 py-1.5 rounded-xl bg-slate-950 border border-white/15 text-white font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-bold mb-1">اسم المعد / المنفذ</label>
+              <input id="inpAuthor" oninput="updateMetaField('author', this.value)" type="text" placeholder="مثال: أ. تركي محمد بالحارث" class="w-full px-3 py-1.5 rounded-xl bg-slate-950 border border-white/15 text-white font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-bold mb-1">اسم مدير المدرسة</label>
+              <input id="inpPrincipal" oninput="updateMetaField('principal', this.value)" type="text" placeholder="مثال: أ. محمد بن صالح..." class="w-full px-3 py-1.5 rounded-xl bg-slate-950 border border-white/15 text-white font-bold" />
+            </div>
           </div>
         </div>
 
         <!-- تبويب 2: التمويه والأشكال -->
         <div id="tabPanel-camo" class="hidden space-y-4">
           <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
-            <h3 class="font-black text-amber-300">التمويهات الوطنية والعسكرية الحية</h3>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="setTheme('theme-royal-green')" class="p-2.5 rounded-xl bg-emerald-950 border border-emerald-500/50 text-emerald-200 font-extrabold text-right">🇸🇦 الأخضر الملكي</button>
-              <button onclick="setTheme('theme-southern-border')" class="p-2.5 rounded-xl bg-amber-950 border border-amber-500/50 text-amber-200 font-extrabold text-right">🛡️ رقمي الحد الجنوبي</button>
-              <button onclick="setTheme('theme-founding-day')" class="p-2.5 rounded-xl bg-stone-900 border border-orange-500/50 text-orange-200 font-extrabold text-right">🏛️ سدو الدرعية</button>
-              <button onclick="setTheme('theme-tactical-falcons')" class="p-2.5 rounded-xl bg-cyan-950 border border-cyan-500/50 text-cyan-200 font-extrabold text-right">🦅 رادار الصقور</button>
-              <button onclick="setTheme('theme-vision-2030')" class="p-2.5 rounded-xl bg-indigo-950 border border-purple-500/50 text-purple-200 font-extrabold text-right">🚀 موجات رؤية 2030</button>
-              <button onclick="setTheme('theme-royal-guard')" class="p-2.5 rounded-xl bg-rose-950 border border-rose-500/50 text-rose-200 font-extrabold text-right">👑 أشرطة الحرس الملكي</button>
-              <button onclick="setTheme('theme-naval-shield')" class="p-2.5 rounded-xl bg-blue-950 border border-blue-500/50 text-blue-200 font-extrabold text-right">⚓ سونار الدرع البحري</button>
-              <button onclick="setTheme('theme-arabian-leopard')" class="p-2.5 rounded-xl bg-yellow-950 border border-yellow-500/50 text-yellow-200 font-extrabold text-right">🐆 تمويه النمر العربي</button>
+            <h3 class="font-black text-emerald-300">الخلفيات التمويهية والهويات الوطنية</h3>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="setTheme('theme-royal-green')" class="p-2 rounded-xl bg-emerald-950/80 hover:border-emerald-400 border border-emerald-500/30 text-emerald-200 font-bold text-right">🇸🇦 الأخضر الملكي</button>
+              <button onclick="setTheme('theme-southern-border')" class="p-2 rounded-xl bg-amber-950/80 hover:border-amber-400 border border-amber-500/30 text-amber-200 font-bold text-right">🛡️ تمويه الحد الجنوبي</button>
+              <button onclick="setTheme('theme-founding-day')" class="p-2 rounded-xl bg-orange-950/80 hover:border-orange-400 border border-orange-500/30 text-orange-200 font-bold text-right">🏛️ سدو الدرعية</button>
+              <button onclick="setTheme('theme-tactical-falcons')" class="p-2 rounded-xl bg-cyan-950/80 hover:border-cyan-400 border border-cyan-500/30 text-cyan-200 font-bold text-right">🦅 رادار الصقور</button>
+              <button onclick="setTheme('theme-vision-2030')" class="p-2 rounded-xl bg-indigo-950/80 hover:border-indigo-400 border border-indigo-500/30 text-indigo-200 font-bold text-right">🚀 رؤية ٢٠٣٠</button>
+              <button onclick="setTheme('theme-royal-guard')" class="p-2 rounded-xl bg-rose-950/80 hover:border-rose-400 border border-rose-500/30 text-rose-200 font-bold text-right">👑 الحرس الملكي</button>
+              <button onclick="setTheme('theme-naval-shield')" class="p-2 rounded-xl bg-blue-950/80 hover:border-blue-400 border border-blue-500/30 text-blue-200 font-bold text-right">⚓ الدرع البحري</button>
+              <button onclick="setTheme('theme-arabian-leopard')" class="p-2 rounded-xl bg-yellow-950/80 hover:border-yellow-400 border border-yellow-500/30 text-yellow-200 font-bold text-right">🐆 النمر العربي</button>
             </div>
           </div>
 
           <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
-            <h3 class="font-black text-emerald-300">أشكال المربعات والبطاقات الهندسية (8 أشكال)</h3>
-            <div class="grid grid-cols-1 gap-2">
-              <button onclick="setCardShape('auto-distinct')" class="p-2.5 rounded-xl bg-gradient-to-l from-emerald-500/25 to-amber-500/20 hover:from-emerald-500/35 border border-emerald-400/50 text-emerald-200 font-black text-right">✨ تنوع تلقائي ذكي (شكل مختلف لكل صفحة)</button>
-              <button onclick="setCardShape('shape-shield-camo')" class="p-2.5 rounded-xl bg-white/10 hover:bg-emerald-500/20 border border-white/15 font-extrabold text-right">🛡️ درع تكتيكي ثماني (Shield Camo)</button>
-              <button onclick="setCardShape('shape-falcon-wing')" class="p-2.5 rounded-xl bg-white/10 hover:bg-emerald-500/20 border border-white/15 font-extrabold text-right">🦅 جناح صقر مائل (Falcon Wing)</button>
-              <button onclick="setCardShape('shape-diriyah-gate')" class="p-2.5 rounded-xl bg-white/10 hover:bg-emerald-500/20 border border-white/15 font-extrabold text-right">🏛️ بوابة قصر الدرعية (Diriyah Gate)</button>
-              <button onclick="setCardShape('shape-chevron-badge')" class="p-2.5 rounded-xl bg-white/10 hover:bg-emerald-500/20 border border-white/15 font-extrabold text-right">🎖️ شارة قيادة عسكرية (Military Chevron)</button>
-              <button onclick="setCardShape('shape-tactical-bevel')" class="p-2.5 rounded-xl bg-white/10 hover:bg-emerald-500/20 border border-white/15 font-extrabold text-right">📐 مضلع ماسي مزدوج (Diamond HUD)</button>
-              <button onclick="setCardShape('shape-royal-arch')" class="p-2.5 rounded-xl bg-white/10 hover:bg-emerald-500/20 border border-white/15 font-extrabold text-right">🕌 قوس ملكي مزدوج (Royal Dome)</button>
-              <button onclick="setCardShape('shape-cyber-leaf')" class="p-2.5 rounded-xl bg-white/10 hover:bg-emerald-500/20 border border-white/15 font-extrabold text-right">💎 كبسولة مستقبلية (Cyber Leaf)</button>
-              <button onclick="setCardShape('shape-hex-armor')" class="p-2.5 rounded-xl bg-white/10 hover:bg-emerald-500/20 border border-white/15 font-extrabold text-right">⬡ جوهرة سداسية مدرعة (Armored Jewel)</button>
+            <h3 class="font-black text-amber-300">أشكال البطاقات والمربعات الهندسية</h3>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="setCardShape('auto-distinct')" class="col-span-2 p-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 font-black text-right">✨ تنوع تلقائي ذكي (شكل مختلف لكل صفحة)</button>
+              <button onclick="setCardShape('shape-shield-camo')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 font-bold text-right">🛡️ درع تكتيكي</button>
+              <button onclick="setCardShape('shape-falcon-wing')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 font-bold text-right">🦅 جناح صقر</button>
+              <button onclick="setCardShape('shape-diriyah-gate')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 font-bold text-right">🏛️ بوابة الدرعية</button>
+              <button onclick="setCardShape('shape-chevron-badge')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 font-bold text-right">🎖️ شارة قيادة</button>
+              <button onclick="setCardShape('shape-tactical-bevel')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 font-bold text-right">💎 مضلع ماسي</button>
+              <button onclick="setCardShape('shape-royal-arch')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 font-bold text-right">🕌 قوس ملكي</button>
+              <button onclick="setCardShape('shape-cyber-leaf')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 font-bold text-right">🌿 كبسولة عصرية</button>
+              <button onclick="setCardShape('shape-hex-armor')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 font-bold text-right">⬡ جوهرة مدرعة</button>
             </div>
           </div>
         </div>
@@ -1093,7 +1126,8 @@
       meta: {
         ministry: 'المملكة العربية السعودية - وزارة التعليم',
         school: 'الإدارة العامة للتعليم بمنطقة نجران',
-        author: 'إعداد وتنفيذ: فريق المبادرات الوطنية'
+        author: 'إعداد وتنفيذ: فريق المبادرات الوطنية',
+        principal: 'مدير المدرسة: أ. .........................'
       }
     };
 
@@ -1255,10 +1289,11 @@
                   <div class="text-base sm:text-lg font-extrabold text-white">${esc(it.value)}</div>
                 </div>
               `).join('')}
-              <div class="pt-4 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-bold text-slate-200">
+              <div class="pt-4 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-bold text-slate-200">
                 <div class="p-2.5 rounded-xl bg-black/40 border border-white/10">${esc(state.meta.ministry)}</div>
                 <div class="p-2.5 rounded-xl bg-black/40 border border-white/10">${esc(state.meta.school)}</div>
                 <div class="p-2.5 rounded-xl bg-black/40 border border-white/10">${esc(state.meta.author)}</div>
+                <div class="p-2.5 rounded-xl bg-black/40 border border-white/10">${esc(state.meta.principal || '')}</div>
               </div>
             </div>
           </div>
@@ -1373,9 +1408,11 @@
       const inpMinistry = document.getElementById('inpMinistry');
       const inpSchool = document.getElementById('inpSchool');
       const inpAuthor = document.getElementById('inpAuthor');
+      const inpPrincipal = document.getElementById('inpPrincipal');
       if (inpMinistry) inpMinistry.value = state.meta.ministry || '';
       if (inpSchool) inpSchool.value = state.meta.school || '';
       if (inpAuthor) inpAuthor.value = state.meta.author || '';
+      if (inpPrincipal) inpPrincipal.value = state.meta.principal || '';
 
       const selTransition = document.getElementById('selTransition');
       const selTextMotion = document.getElementById('selTextMotion');
@@ -1797,19 +1834,54 @@
     // ==========================================================================
     function prepareAndPrint() {
       const printBox = document.getElementById('printAllContainer');
-      printBox.innerHTML = state.slides.map((sl, i) => `
-        <div class="print-page-a4">
-          <div style="font-size:12px;color:#047857;font-weight:bold;margin-bottom:8px;">صفحة ${i + 1} • ${esc(sl.badge)}</div>
-          <h1 style="font-size:26px;font-weight:900;margin-bottom:8px;">${esc(sl.title)}</h1>
-          <h2 style="font-size:16px;color:#b45309;font-weight:bold;margin-bottom:10px;">${esc(sl.subtitle)}</h2>
-          <p style="font-size:14px;line-height:1.7;margin-bottom:14px;">${esc(sl.description)}</p>
-          ${(sl.items || []).map(it => `<div style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:6px;"><strong>${esc(it.icon)} ${esc(it.label)}:</strong> ${esc(it.value)}</div>`).join('')}
-          <div style="margin-top:20px;padding-top:10px;border-top:1px solid #cbd5e1;font-size:11px;color:#475569;">
-            ${esc(state.meta.ministry)} | ${esc(state.meta.school)} | ${esc(state.meta.author)}
+      const total = state.slides.length;
+      printBox.innerHTML = state.slides.map((sl, i) => {
+        const shapeClass = resolveShapeForIndex(i);
+        const slideBody = buildDistinctSlideHTML(sl, shapeClass);
+        return `
+          <div class="print-page-a4 ${state.theme}">
+            <!-- ترويسة رسمية علوية لكل صفحة -->
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/20">
+              <div class="text-right space-y-0.5">
+                <div class="text-xs font-black text-white">${esc(state.meta.ministry)}</div>
+                <div class="text-xs font-extrabold" style="color: var(--accent-secondary)">${esc(state.meta.school)}</div>
+              </div>
+              <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-black/50 border" style="border-color: var(--accent-primary)">
+                <span class="text-lg">🇸🇦</span>
+                <span class="text-xs font-black text-white">تقرير توثيق مبادرة وطنية</span>
+              </div>
+              <div class="text-left">
+                <span class="px-3 py-1 rounded-full bg-black/55 border text-xs font-black" style="border-color: var(--accent-secondary); color: var(--accent-secondary)">
+                  صفحة ${i + 1} من ${total}
+                </span>
+              </div>
+            </div>
+
+            <!-- محتوى الشريحة بنفس التصميم والتمويه والأشكال -->
+            <div class="my-auto py-2">
+              ${slideBody}
+            </div>
+
+            <!-- تذييل الاعتماد الرسمي يظهر فيه الاسم والمدرسة والمدير -->
+            <div class="mt-5 pt-3 border-t border-white/20 grid grid-cols-3 gap-3 text-center">
+              <div class="p-2.5 rounded-xl bg-black/55 border border-white/15">
+                <div class="text-[10px] font-bold text-slate-400 mb-0.5">المدرسة / الجهة المنفذة</div>
+                <div class="text-xs font-black text-white">${esc(state.meta.school)}</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-black/55 border border-white/15">
+                <div class="text-[10px] font-bold text-slate-400 mb-0.5">إعداد وتنفيذ</div>
+                <div class="text-xs font-black" style="color: var(--accent-primary)">${esc(state.meta.author)}</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-black/55 border border-white/15">
+                <div class="text-[10px] font-bold text-slate-400 mb-0.5">اعتماد مدير المدرسة</div>
+                <div class="text-xs font-black" style="color: var(--accent-secondary)">${esc(state.meta.principal || 'مدير المدرسة')}</div>
+              </div>
+            </div>
           </div>
-        </div>
-      `).join('');
-      window.print();
+        `;
+      }).join('');
+      notify('جاري تجهيز المعاينة المنسقة للطباعة (A4)...');
+      setTimeout(() => window.print(), 250);
     }
 
     document.addEventListener('keydown', (e) => {
